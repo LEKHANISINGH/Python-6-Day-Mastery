@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="journal">
+<head>
+<meta charset="utf-8">
+<title>Python Day 1 – Complete Notebook</title>
+<meta name="claude:search" content="Colourful handwritten-style notebook pages with grid paper, highlighters and sticky notes: a complete Python Day 1 theory notebook covering introduction, how Python runs, variables, data types, operators, binary and bitwise, precedence, strings, print, f-strings, comments and errors. Three themes: Journal, Chalkboard and Midnight. Also called Python class notes or cheat sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{--bg:#eceffa;--head:#3b3d78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162b;--head:#d9dcff}}
+:root[data-theme="dark"]{--bg:#15162b;--head:#d9dcff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'Kalam','Comic Sans MS',cursive;color:#2b2a4c;font-size:16px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:14px 10px 40px}
+h1.main{font-family:'Caveat',cursive;font-size:46px;text-align:center;color:var(--head);margin:10px 0 0}
+.sub{text-align:center;color:var(--head);margin:0 0 6px}
+.nb{position:relative;margin:24px 0;background:#d3dbf3;border-radius:28px;padding:10px 10px 10px 0}
+.nb:before{content:"";position:absolute;left:0;top:0;bottom:0;width:46px;background:#8083c4;border-radius:28px 0 0 28px}
+.rings{position:absolute;left:4px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around;padding:26px 0;z-index:2}
+.ring{display:block;width:44px;height:13px;background:#e3efef;border:3px solid #565a99;border-radius:9px}
+.paper{margin-left:34px;border:4px solid #565a99;border-radius:22px;padding:18px 16px 22px 30px;position:relative;
+background-color:#fff;background-image:linear-gradient(#e4e7f1 1px,transparent 1px),linear-gradient(90deg,#e4e7f1 1px,transparent 1px);background-size:24px 24px}
+.pg{position:absolute;right:16px;bottom:6px;font-family:'Caveat';font-size:22px;color:#8083c4}
+h2{font-family:'Caveat',cursive;font-size:38px;margin:0 0 6px;line-height:1.1;display:inline-block;text-decoration:underline wavy;text-underline-offset:6px;text-decoration-thickness:2px}
+h3{font-family:'Caveat',cursive;font-size:27px;margin:14px 0 2px;line-height:1.1}
+p{margin:5px 0}
+.r{color:#d6246e}.b{color:#1f5fd1}.g{color:#13894a}.o{color:#e06a00}.pu{color:#7a3bd1}
+.hl{background:linear-gradient(transparent 50%,#ffe56a 50%);padding:0 2px}
+.hp{background:linear-gradient(transparent 50%,#ffc2dd 50%);padding:0 2px}
+.hg{background:linear-gradient(transparent 50%,#b8f0c8 50%);padding:0 2px}
+.hb{background:linear-gradient(transparent 50%,#bfe0ff 50%);padding:0 2px}
+.box{border:2.5px dashed var(--c);background:var(--bgc);border-radius:14px;padding:8px 12px;margin:10px 0}
+.y{--c:#e0a800;--bgc:#fff9d9}.p{--c:#d6246e;--bgc:#fff0f7}.gr{--c:#13894a;--bgc:#eefbf2}.bl{--c:#1f5fd1;--bgc:#eef6ff}.pr{--c:#7a3bd1;--bgc:#f6f0ff}
+.sticky{background:#fff29a;padding:10px 14px;margin:12px 0;transform:rotate(-1.2deg);box-shadow:3px 4px 8px #0002;border-radius:3px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#2b2a4c;color:#fff;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.5;white-space:pre;overflow-x:auto;margin:8px 0}
+.code i{color:#8fe3a8;font-style:normal}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow b{border:2.5px solid var(--c);background:var(--bgc);border-radius:12px;padding:3px 10px;font-weight:700}
+.flow u{text-decoration:none;font-size:24px;color:#d6246e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0}
+.grid .box{margin:0;text-align:center}
+.sc{overflow-x:auto;margin:6px 0}
+.cells{display:flex;width:max-content}
+.cells div{width:44px;text-align:center;border:2px solid #565a99;margin-left:-2px;font-weight:700}
+.cells .l{font-family:'Caveat';font-size:26px;background:#ffe56a}
+.cells .n{background:#e8ecff;color:#1f5fd1}.cells .m{background:#ffe0ef;color:#d6246e}
+.tb{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.tb th{background:#ffc2dd;border:2px dashed #d6246e;padding:2px 6px}
+.tb td{border:2px dashed #9aa3d8;padding:2px 6px;background:#fffdf0}
+.tag{display:inline-block;border:2px solid;border-radius:20px;padding:0 10px;margin:2px;font-weight:700;font-size:14px}
+.ok{color:#13894a;font-weight:700}.no{color:#d6246e;font-weight:700}
+.title-tape{position:relative}
+.title-tape:after{content:"";position:absolute;right:6px;top:-12px;width:80px;height:22px;background:#ffd1e8aa;transform:rotate(6deg)}
+@media(max-width:520px){.paper{padding:14px 10px 24px 22px}h2{font-size:32px}}
+.out{color:#9df5b4}.out:before{content:"OUTPUT ▸ ";color:#ffe66d}
+.lbl{display:inline-block;font-weight:700;border-radius:8px;padding:0 8px;margin-right:4px;font-size:13.5px;color:#fff;line-height:1.5}
+.l1{background:#d6246e}.l2{background:#1f5fd1}.l3{background:#13894a}.l4{background:#e06a00}.l5{background:#7a3bd1}
+ul.pt{margin:4px 0 4px 18px;padding:0}
+
+.nb{background:none;padding:0;margin:22px 0}.nb:before,.rings{display:none}
+.paper{margin-left:0;border:1px solid #c9d1e8;border-radius:6px;box-shadow:0 3px 14px #0002;padding:14px 18px 32px 46px}
+.paper:before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:#aebde6}
+.hdr{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.07em;color:#7a86b8;border-bottom:1.5px solid #c9d1e8;margin-bottom:8px;padding-bottom:2px}
+h3{display:inline-block}h3:before{content:"* ";color:#13a58c}
+h3.b{background:linear-gradient(transparent 62%,#cfe6ff 62%)}h3.r{background:linear-gradient(transparent 62%,#ffd1e4 62%)}h3.g{background:linear-gradient(transparent 62%,#c9f2d4 62%)}h3.o{background:linear-gradient(transparent 62%,#ffe1b8 62%)}h3.pu{background:linear-gradient(transparent 62%,#e3d6ff 62%)}
+ol.pt{margin:4px 0 6px 20px;padding:0}
+@media(max-width:520px){.paper{padding-left:36px}.paper:before{left:22px}}
+.sw{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px}
+.sw button{font:700 14px Kalam,cursive;padding:3px 13px;border-radius:20px;border:2px solid #7a86b8;background:#fff;color:#3b3d78;cursor:pointer}
+.sw button.on{background:#3b3d78;color:#fff}
+code{border-radius:4px;padding:0 3px}
+/* JOURNAL: pastel dotted paper, washi tape, pill headings */
+[data-skin=journal] body{background:#fdf0e6 radial-gradient(#f3d9c4 1.5px,transparent 1.6px) 0 0/26px 26px}
+[data-skin=journal] .main{color:#b0405f}[data-skin=journal] .sub{color:#8a5a6a}
+[data-skin=journal] .paper{background:#fffdf8 radial-gradient(#dccdbd 1.3px,transparent 1.4px) 0 0/22px 22px;border:none;border-radius:24px;box-shadow:0 8px 24px #b0405f26;padding:28px 20px 34px 24px}
+[data-skin=journal] .paper:before{display:none}
+[data-skin=journal] .paper:after{content:"";position:absolute;top:-10px;left:50%;width:120px;height:24px;margin-left:-60px;background:repeating-linear-gradient(45deg,#ffc7dc 0 8px,#ffe3ee 8px 16px);transform:rotate(-2deg);border-radius:3px}
+[data-skin=journal] .hdr{border-bottom:2px dotted #e3b9c8;color:#c06a88}
+[data-skin=journal] h2{display:inline-block;text-decoration:none;padding:2px 18px;border-radius:30px;font-size:34px;background:#ffe0ec;color:#b0235a;box-shadow:2px 3px 0 #0001}
+[data-skin=journal] h2.b{background:#d9ebff;color:#1f4fb0}[data-skin=journal] h2.g{background:#d6f6e0;color:#11703c}[data-skin=journal] h2.o{background:#ffe8cb;color:#a14f00}[data-skin=journal] h2.pu{background:#e9e0ff;color:#5b2bb0}
+[data-skin=journal] h3{border-radius:14px;padding:0 12px}[data-skin=journal] h3:before{content:"✿ ";color:#e86a9a}
+[data-skin=journal] h3.b{background:#d9ebff}[data-skin=journal] h3.r{background:#ffe0ec}[data-skin=journal] h3.g{background:#d6f6e0}[data-skin=journal] h3.o{background:#ffe8cb}[data-skin=journal] h3.pu{background:#e9e0ff}
+[data-skin=journal] .box{border-radius:18px;box-shadow:2px 3px 0 #0000001a}
+/* shared dark skins */
+[data-dark="1"] .r{color:#ff8fb8}[data-dark="1"] .b{color:#86bcff}[data-dark="1"] .g{color:#6fe3a1}[data-dark="1"] .o{color:#ffbb66}[data-dark="1"] .pu{color:#c6a6ff}
+[data-dark="1"] .paper{color:#eef0ff}[data-dark="1"] .paper:before{display:none}
+[data-dark="1"] .hl{background:linear-gradient(transparent 50%,#b8962e99 50%)}[data-dark="1"] .hp{background:linear-gradient(transparent 50%,#c7507f99 50%)}[data-dark="1"] .hg{background:linear-gradient(transparent 50%,#3f9a6a99 50%)}[data-dark="1"] .hb{background:linear-gradient(transparent 50%,#3f78c299 50%)}
+[data-dark="1"] h3{background:none!important}
+[data-dark="1"] .y,[data-dark="1"] .p,[data-dark="1"] .gr,[data-dark="1"] .bl,[data-dark="1"] .pr{--bgc:#ffffff10}
+[data-dark="1"] .y{--c:#e8c75a}[data-dark="1"] .p{--c:#ff8fb8}[data-dark="1"] .gr{--c:#6fe3a1}[data-dark="1"] .bl{--c:#86bcff}[data-dark="1"] .pr{--c:#c6a6ff}
+[data-dark="1"] .code{background:#0a0d0c;color:#fff}
+[data-dark="1"] code{background:#ffffff1c}[data-dark="1"] .code code{background:none}
+[data-dark="1"] .tb td{background:#ffffff08;color:#eef0ff}[data-dark="1"] .ok{color:#6fe3a1}[data-dark="1"] .no{color:#ff8fb8}
+[data-dark="1"] .sticky,[data-dark="1"] .sticky *{color:#3a2a00!important}
+[data-dark="1"] .flow b{color:#eef0ff}[data-dark="1"] .flow u{color:#ffd166}[data-dark="1"] .sw button.on{background:#ffd166;color:#222;border-color:#ffd166}
+/* CHALKBOARD */
+[data-skin=chalk] body{background:#17201b}
+[data-skin=chalk] .main,[data-skin=chalk] .sub{color:#f3f1e7}
+[data-skin=chalk] .paper{background:radial-gradient(circle at 20% 10%,#34473d,transparent 60%),#2b3a33;border:10px solid #8a5a2b;border-radius:10px;box-shadow:inset 0 0 40px #0006,0 8px 20px #0006;padding:16px 16px 32px 24px}
+[data-skin=chalk] .hdr{color:#bfc9b8;border-bottom:1.5px dashed #6c8275}
+[data-skin=chalk] h3{border-bottom:2px dashed #6c8275}[data-skin=chalk] h3:before{color:#ffd166}
+[data-skin=chalk] .tb th{background:#3d5448;border-color:#9ab3a4;color:#ffe9a8}[data-skin=chalk] .tb td{border-color:#6c8275}
+[data-skin=chalk] .pg{color:#bfc9b8}
+/* MIDNIGHT NEON */
+[data-skin=night] body{background:#0b0d1d}
+[data-skin=night] .main{color:#7df9ff;text-shadow:0 0 12px #7df9ff88}[data-skin=night] .sub{color:#aab3ff}
+[data-skin=night] .paper{background-color:#14173a;background-image:linear-gradient(#222755 1px,transparent 1px),linear-gradient(90deg,#222755 1px,transparent 1px);border:1px solid #4a54c9;border-radius:16px;box-shadow:0 0 24px #4a54c955}
+[data-skin=night] .hdr{color:#8c96ff;border-bottom:1px solid #3a42a0}
+[data-skin=night] h2{text-decoration:none;text-shadow:0 0 10px currentColor;border-bottom:2px solid currentColor}
+[data-skin=night] h3{border-left:4px solid currentColor;padding-left:8px}[data-skin=night] h3:before{content:""}
+[data-skin=night] .tb th{background:#232a70;border-color:#4a54c9;color:#7df9ff}[data-skin=night] .tb td{border-color:#3a42a0}
+[data-skin=night] .pg{color:#8c96ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="main">🐍 Python Day 1 – Complete Notes 📓</h1>
+<p class="sub">Complete theory notes: concepts, examples with outputs, formula sheet, mind map and last-night revision</p>
+<div class="sw"><button data-s="journal">🌸 Journal</button><button data-s="chalk">🖍️ Chalkboard</button><button data-s="night">🌙 Midnight</button></div>
+
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">Python · Day 1 · Contents</h2></div>
+<p class="sub" style="text-align:left">Subject: Programming in Python (Day 1). Every concept is explained from zero, in the order of the syllabus. Extra ideas sit on yellow notes. All code outputs were checked by running the code in Python 3.12 (error wording can differ slightly in other versions).</p>
+<h3 class="b">Contents</h3>
+<div class="sc"><table class="tb"><tr><th>Topic</th><th>Pages</th></tr>
+<tr><td>1 Introduction, history, features, uses</td><td>1</td></tr>
+<tr><td>2 Programming languages · source code, bytecode, interpreter, PVM · how Python runs</td><td>2</td></tr>
+<tr><td>3 Syntax, case sensitivity, indentation, VS Code</td><td>3</td></tr>
+<tr><td>4 Variables · 5 Data types (int, float, str, bool)</td><td>4–6</td></tr>
+<tr><td>6 Type conversion, truthy and falsy, TypeError</td><td>7</td></tr>
+<tr><td>7 Arithmetic operators · / vs // · % vs ** · negative numbers</td><td>8–9</td></tr>
+<tr><td>8 Comparison and logical · 9 Assignment, membership, identity</td><td>10–11</td></tr>
+<tr><td>10 Binary number system · 11 Bitwise operators (&amp; | ^ ~ &lt;&lt; &gt;&gt;)</td><td>12–14</td></tr>
+<tr><td>12 Operator precedence and associativity</td><td>15–16</td></tr>
+<tr><td>13 Strings · indexing and slicing · 14 print() · 15 Escape sequences</td><td>17–20</td></tr>
+<tr><td>16 F-strings · 17 Formatting, patterns, tables · 18 Comments</td><td>21–24</td></tr>
+<tr><td>19 Python errors and debugging</td><td>25–26</td></tr>
+<tr><td>Syntax and formula sheet · mind map</td><td>27</td></tr>
+<tr><td>Last-night revision: 20 points</td><td>28</td></tr>
+</table></div>
+<h3 class="g">How to use these notes</h3>
+<ul class="pt"><li><b>First read:</b> go page by page. Every topic gives a definition, why it is used, syntax, example, output, steps and common mistakes.</li><li><b>Practice:</b> type every example yourself; read each error message, it tells you the fix.</li><li><b>One hour before a test:</b> read the formula sheet (page 27) and the revision page (page 28).</li></ul>
+<h3 class="o">Worked numericals in these notes</h3>
+<p>Precedence (49, 7.0, 3, -9, 24, 7) · 135 minutes → 2 h 15 min · simple interest 800.0 · average 60.0 · Celsius to Fahrenheit 104.0 · truth tables · 5 &amp; 3 = 1, 6 | 3 = 7, 5 ^ 3 = 6, ~5 = -6, 5 &lt;&lt; 2 = 20, 20 &gt;&gt; 2 = 5 · 13 = 1101 · f-string tables · box and triangle patterns</p>
+<span class="pg">i</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">1. Introduction to Python</h2></div>
+<h3 class="b" style="margin-top:0">1.1 What is Python?</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> Python is a <span class="hl">high-level, interpreted, general-purpose</span> programming language. It was created by <b>Guido van Rossum</b> and first released in 1991.</div>
+<div class="grid"><div class="box y"><b class="o">High-level</b><br>Code looks like English (<code>print</code>, <code>if</code>). You do not manage memory or hardware details.</div><div class="box p"><b class="r">Interpreted</b><br>You run your <code>.py</code> file directly with the Python <span class="hp">interpreter</span>. You do not build a separate .exe first. (Inside, Python still makes bytecode, see page 2.)</div><div class="box gr"><b class="g">General-purpose</b><br>Not made for one job only. Websites, data, AI, automation, games: one language.</div></div>
+<p><span class="lbl l5">In easy words</span> Think of Python as a <b>translator you can talk to in simple words</b>. You write clear instructions; Python turns them into work the computer can do.</p>
+<h3 class="r">1.2 History of Python</h3>
+<div class="sc"><table class="tb"><tr><th>Year</th><th>What happened</th></tr>
+<tr><td>Late 1980s</td><td>Guido van Rossum (Netherlands) starts Python as a hobby project at CWI, a research institute.</td></tr>
+<tr><td>1991</td><td>First public release (version 0.9.0).</td></tr>
+<tr><td>2000</td><td>Python 2.0 released.</td></tr>
+<tr><td>2008</td><td><b>Python 3.0</b> released. It cleaned up the language and is not fully compatible with Python 2.</td></tr>
+<tr><td>2020</td><td>Python 2 officially retired. <span class="hl">Always learn and use Python 3.</span></td></tr>
+</table></div>
+<p>The name comes from the British comedy show <i>Monty Python's Flying Circus</i>, <b>not</b> from the snake. The snake is only the logo. <span class="lbl l1">Mistakes</span> Thinking Python 2 and Python 3 are the same: <code>print "Hi"</code> worked in Python 2 but is an error in Python 3.</p>
+<h3 class="g">1.3 Features of Python</h3>
+<div class="sc"><table class="tb"><tr><th>Feature</th><th>What it means (easy words)</th></tr>
+<tr><td>Simple &amp; readable</td><td>Short, English-like code; fewer lines than many languages.</td></tr>
+<tr><td>Free &amp; open source</td><td>No cost to download, use or share; anyone can see how it is built.</td></tr>
+<tr><td>Interpreted</td><td>Run a file directly with the interpreter, no manual build step.</td></tr>
+<tr><td>Dynamically typed</td><td>You never declare a type; the value decides it (page 5).</td></tr>
+<tr><td>Cross-platform</td><td>The same program runs on Windows, macOS and Linux.</td></tr>
+<tr><td>Huge libraries</td><td>Ready-made tools for maths, web, data, AI. Often called "batteries included".</td></tr>
+<tr><td>Multi-style</td><td>Supports object-oriented and function-based programming (later topics).</td></tr>
+</table></div>
+<h3 class="o">1.4 Uses and Applications</h3>
+<div class="sc"><table class="tb"><tr><th>Field</th><th>Use</th><th>Popular tools</th></tr>
+<tr><td>Web</td><td>Websites, servers, APIs</td><td>Django, Flask</td></tr>
+<tr><td>Data Science</td><td>Analysis, charts</td><td>Pandas, NumPy</td></tr>
+<tr><td>AI / ML</td><td>Predictions, chatbots</td><td>TensorFlow, PyTorch</td></tr>
+<tr><td>Automation</td><td>Rename 1000 files, send emails</td><td>os, Selenium</td></tr>
+<tr><td>Games</td><td>2D games</td><td>Pygame</td></tr>
+<tr><td>Security</td><td>Testing and network tools</td><td>Scapy</td></tr>
+<tr><td>Education</td><td>First language in many schools and colleges</td><td>IDLE, VS Code</td></tr>
+</table></div>
+<p><span class="lbl l3">Real world</span> Google, Instagram and Netflix use Python in parts of their systems. <span class="lbl l1">Mistakes</span> Thinking Python is only for hackers or only for AI. It is a general tool.</p>
+<span class="pg">1</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="r">2. How Python Runs Your Code</h2></div>
+<h3 class="r" style="margin-top:0">2.1 What is a Programming Language?</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> A set of rules and words used to <span class="hl">give instructions to a computer</span>.</div>
+<p><span class="lbl l2">Why needed</span> A computer cannot guess what you want. It only follows exact instructions, even if an instruction is wrong. Inside, the CPU understands only <b>machine code</b>: patterns of 0 and 1. Humans cannot write that comfortably, so we write readable code and let a translator convert it. <i>Analogy:</i> a recipe tells a cook every step; a program tells the computer every step.</p>
+<div class="sc"><table class="tb"><tr><th>Point</th><th>Low-level (machine / assembly)</th><th>High-level (Python)</th></tr>
+<tr><td>Readability</td><td>Very hard</td><td>Easy, English-like</td></tr>
+<tr><td>Writing speed</td><td>Slow</td><td>Fast</td></tr>
+<tr><td>Example</td><td>10110000 01100001 (machine code)</td><td>print("Hi")</td></tr>
+<tr><td>Works on</td><td>One type of CPU only</td><td>Many systems</td></tr>
+</table></div>
+<h3 class="b">2.2 Key Terms</h3>
+<div class="sc"><table class="tb"><tr><th>Term</th><th>Simple meaning</th></tr>
+<tr><td><b>Source code</b></td><td>The text you write in a <code>.py</code> file.</td></tr>
+<tr><td><b>Interpreter</b></td><td>The program called <code>python</code>. It reads your source code, checks it, translates it and runs it.</td></tr>
+<tr><td><b>Bytecode</b></td><td>A simple set of low-level instructions made from your source code. It is <b>not</b> machine code; it is made for Python's own engine.</td></tr>
+<tr><td><b>PVM</b> (Python Virtual Machine)</td><td>The engine inside the interpreter that reads bytecode and carries it out, one instruction at a time.</td></tr>
+</table></div>
+<h3 class="g">2.3 How Python Code Executes</h3>
+<div class="flow"><b class="y">1 Source code<br>hello.py</b><u>➜</u><b class="bl">2 Compile<br>(syntax check)</b><u>➜</u><b class="pr">3 Bytecode</b><u>➜</u><b class="gr">4 PVM runs<br>it</b><u>➜</u><b class="p">5 Output 🎉</b></div>
+<ul class="pt"><li><b>Step 2:</b> Python reads the whole file and checks the grammar. If there is a <b>syntax error</b>, it stops here and <b>nothing runs</b>.</li><li><b>Step 3:</b> the code becomes bytecode. This happens automatically in memory; you do not run a separate compile command. (For modules you <code>import</code>, Python saves bytecode in <code>.pyc</code> files inside <code>__pycache__</code> to start faster.)</li><li><b>Step 4:</b> the PVM runs the bytecode <b>from top to bottom</b>. If something goes wrong here it is a <b>runtime error</b>; earlier lines have already run.</li></ul>
+<h3 class="o">2.4 Interpreted vs Compiled (fairly compared)</h3>
+<p>The words are a simplification. <span class="hb">Python <b>does</b> compile your code to bytecode first</span>; it just does it for you, silently, every time you run the program. The difference is what is produced and who runs it.</p>
+<div class="sc"><table class="tb"><tr><th>Point</th><th>Python (interpreted)</th><th>C / C++ (compiled)</th></tr>
+<tr><td>Your extra step</td><td>None: run <code>python hello.py</code></td><td>Run a compiler first to build an .exe</td></tr>
+<tr><td>Translated into</td><td>Bytecode (in memory)</td><td>Machine code for one CPU</td></tr>
+<tr><td>Who runs it</td><td>The PVM (software)</td><td>The CPU directly</td></tr>
+<tr><td>Speed</td><td>Usually slower</td><td>Usually faster</td></tr>
+<tr><td>Syntax errors</td><td>Found before the program starts</td><td>Found by the compiler, before the .exe exists</td></tr>
+<tr><td>Other errors</td><td>Found while running (runtime)</td><td>Found while running (runtime)</td></tr>
+<tr><td>Share program</td><td>Others need Python installed</td><td>Share the .exe (same OS)</td></tr>
+</table></div>
+<div class="code">print("Step 1")
+print("Step 2")
+print(Step3)</div><div class="code out">Step 1
+Step 2
+NameError: name 'Step3' is not defined</div><p><span class="lbl l3">Steps</span> Lines 1 and 2 ran and printed. Line 3 has no quotes, so Python thinks <code>Step3</code> is a variable, finds none, and stops there. That is a <b>runtime error</b>. A <b>syntax error</b> (such as a missing bracket) is found in step 2, so <span class="hb">nothing prints at all</span>:</p>
+<div class="code">print("Start")
+print("Oops"</div><div class="code out">SyntaxError: '(' was never closed</div><p>Python shows a <i>Traceback</i> before the last line. In these notes we show only the important last line. <span class="lbl l1">Mistakes</span> Believing Python runs each line with no checking at all: it checks the whole file for syntax first.</p>
+<span class="pg">2</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="b">3. Syntax, Indentation &amp; VS Code</h2></div>
+<h3 class="b" style="margin-top:0">3.1 Syntax and Program Structure</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> <b>Syntax</b> means the grammar rules of a language. Wrong syntax = the program will not run. <span class="lbl l2">Why</span> The computer cannot guess what you meant, so the rules must be followed exactly.</div>
+<p>A simple program has this shape: <b>comments</b> (notes) → <b>data</b> (variables) → <b>work</b> (calculations) → <b>output</b> (print).</p>
+<div class="code"><i># greets a user</i>
+name = "Riya"
+print("Hello,", name)</div><div class="code out">Hello, Riya</div><ul class="pt"><li>One statement per line; no <code>;</code> needed at the end.</li><li>Text goes inside quotes. Close every bracket and every quote.</li><li><code>#</code> starts a comment, which Python ignores.</li><li>Statements run in order: <b>top to bottom</b>.</li></ul>
+<h3 class="r">3.2 Case Sensitivity</h3>
+<div class="box p"><span class="lbl l1">Definition</span> Python treats capital and small letters as <b>different</b>. <code>print</code> and <code>Print</code> are not the same name.</div>
+<div class="code">age = 20
+Age = 30
+print(age, Age)
+Print("Hi")</div><div class="code out">20 30
+NameError: name 'Print' is not defined</div><p><span class="lbl l3">Steps</span> <code>age</code> and <code>Age</code> are two different variables. <code>print</code> is the built-in function; <code>Print</code> does not exist, so Python reports NameError. Keywords too: <code>True</code> works, <code>true</code> does not.</p>
+<h3 class="o">3.3 Indentation</h3>
+<div class="box y"><span class="lbl l1">Definition</span> <b>Indentation</b> = the spaces at the start of a line. Python uses it to show which lines belong together (a <b>block</b>). Use <b>4 spaces</b> per level.</div>
+<p>Today, a normal line has <b>no</b> leading spaces. Later, lines after <code>if</code>, <code>for</code> and <code>def</code> must be indented. A small preview (the <code>if</code> is explained later; just see the spaces):</p>
+<div class="code">age = 20
+if age &gt;= 18:
+    print("Adult")
+print("Done")</div><div class="code out">Adult
+Done</div><p><span class="lbl l3">Steps</span> The indented line belongs to the <code>if</code>; <code>print("Done")</code> is not indented, so it is outside. <span class="lbl l1">Mistakes</span> Random extra spaces, or mixing tabs and spaces.</p>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>Error message</th><th>Fix</th></tr>
+<tr><td>A leading space before <code>print("Hi")</code></td><td>IndentationError: unexpected indent</td><td class="ok">remove the leading spaces</td></tr>
+<tr><td>No indent after <code>if age &gt;= 18:</code></td><td>IndentationError: expected an indented block after 'if' statement</td><td class="ok">indent the next line by 4 spaces</td></tr>
+<tr><td><code>Print("Hi")</code></td><td>NameError: name 'Print' is not defined</td><td class="ok"><code>print("Hi")</code></td></tr>
+<tr><td><code>print("Hi"</code></td><td>SyntaxError: '(' was never closed</td><td class="ok"><code>print("Hi")</code></td></tr>
+</table></div>
+<h3 class="g">3.4 Running Python in VS Code</h3>
+<div class="box gr"><b>Setup (once):</b> ① Install Python from python.org, tick <span class="hl">Add python.exe to PATH</span> ② Install VS Code ③ Install the <b>Python</b> extension ④ Check in a terminal: <code>python --version</code></div>
+<div class="flow"><b class="y">Open folder</b><u>➜</u><b class="bl">New file<br>hello.py</b><u>➜</u><b class="pr">Type code</b><u>➜</u><b class="gr">Save<br>Ctrl+S</b><u>➜</u><b class="p">▶ Run or<br>python hello.py</b></div>
+<p>In the terminal use <code>python hello.py</code> (Windows can also use <code>py hello.py</code>; macOS and Linux often use <code>python3 hello.py</code>). If VS Code asks, choose the interpreter with <b>Ctrl+Shift+P → Python: Select Interpreter</b>.</p>
+<div class="sc"><table class="tb"><tr><th>Problem</th><th>Cause → Fix</th></tr>
+<tr><td>'python' is not recognized</td><td>Not in PATH → reinstall with Add to PATH, or use <code>py hello.py</code></td></tr>
+<tr><td>Old output shows</td><td>File not saved → press Ctrl+S</td></tr>
+<tr><td>No Run button / no colours</td><td>File name does not end in <code>.py</code> → rename it</td></tr>
+<tr><td>Code typed in the terminal</td><td>Write code in the editor; the terminal is only for the run command</td></tr>
+</table></div>
+<span class="pg">3</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="b">4. Variables</h2></div>
+<div class="box y"><span class="lbl l1">Definition</span> A <b>variable</b> is a <span class="hl">named place in memory</span> that stores a value, so you can use the value again by its name.</div>
+<p><span class="lbl l2">Why needed</span> Without variables you retype the same value everywhere. If a price changes you edit 50 places; with a variable you edit one. <span class="lbl l5">In easy words</span> A variable is a <b>label on a box</b>; the value is what is inside the box.</p>
+<div class="flow"><b class="bl">age</b><u>➜</u><b class="y">[ 20 ]</b>&nbsp;&nbsp;<b class="bl">name</b><u>➜</u><b class="y">[ "Riya" ]</b>&nbsp;&nbsp;<b class="bl">price</b><u>➜</u><b class="y">[ 99.5 ]</b></div>
+<div class="box pr"><b class="pu">Variable vs value</b><br>The <b>variable</b> is the name (<code>age</code>). The <b>value</b> is the data (<code>20</code>). The <b>type</b> belongs to the value, not to the name, so the same name can later hold a different value.</div>
+<h3 class="r">4.1 Creating and Assigning</h3>
+<p><span class="lbl l4">Syntax</span> <code>variable_name = value</code> &nbsp;·&nbsp; <code>=</code> is <span class="hp">assignment</span>: store the right side into the left name. It is <b>not</b> the maths "equals".</p>
+<div class="code">age = 20
+city = "Jhansi"
+height = 5.7
+total = 10 + 5
+print(age)
+print(city)
+print(height)
+print(total)</div><div class="code out">20
+Jhansi
+5.7
+15</div><p><span class="lbl l3">Steps</span> Python calculates the right side first (<code>10 + 5</code> = 15), then stores the result under the name on the left. No keyword like <code>var</code> or <code>int</code> is needed.</p>
+<h3 class="o">4.2 Naming Rules</h3>
+<div class="sc"><table class="tb"><tr><th>Rule</th><th>✅ Valid</th><th>❌ Invalid</th></tr>
+<tr><td>Start with a letter or <code>_</code></td><td>name, _temp, Age</td><td>1name, 2x</td></tr>
+<tr><td>Only letters, digits and <code>_</code></td><td>total_marks, x2, student_1</td><td>total-marks, my age, price$</td></tr>
+<tr><td>Not a Python keyword</td><td>total, class_name</td><td>if, for, class, True, None</td></tr>
+<tr><td>Case-sensitive</td><td colspan="2"><code>Age</code> and <code>age</code> are <span class="hl">different</span> variables</td></tr>
+</table></div>
+<p><span class="lbl l3">Keywords</span> are words Python reserves for itself, such as <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>class</code>, <code>def</code>, <code>True</code>, <code>False</code>, <code>None</code>. You cannot use them as names. <span class="lbl l4">Good habit</span> Use <b>snake_case</b> (small letters, words joined by <code>_</code>) and meaningful names: <code>student_name</code> beats <code>sn</code>.</p>
+<div class="code">score = 10
+Score = 20
+print(score, Score)</div><div class="code out">10 20</div><p>Two different names, two different boxes. Spelling the name with different capitals later is the most common cause of <b>NameError</b>.</p>
+<h3 class="pu">4.3 Variables inside print()</h3>
+<div class="code">name = "Riya"
+marks = 88
+print(name)
+print("Student:", name)
+print("Next marks:", marks + 2)
+print("name")</div><div class="code out">Riya
+Student: Riya
+Next marks: 90
+name</div><p><span class="hb">No quotes = variable (shows its value). Quotes = plain text (shows the word).</span> Commas put a space between items.</p>
+<span class="pg">4</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">4. Variables (continued)</h2></div>
+<h3 class="g" style="margin-top:0">4.4 Reassigning (Updating) a Variable</h3>
+<div class="code">score = 10
+score = 25
+score = score + 5
+print(score)</div><div class="code out">30</div><div class="flow"><b class="y">[10]</b><u>➜</u><b class="bl">[25]<br>old 10 gone</b><u>➜</u><b class="gr">25 + 5<br>→ [30]</b></div>
+<p><span class="lbl l3">Steps</span> <code>score = score + 5</code> means: read the current value (25), add 5, store 30 back into <code>score</code>. It is an instruction, not an equation. <span class="lbl l4">Real use</span> game score, bank balance, cart total.</p>
+<h3 class="b">4.5 Multiple Assignment</h3>
+<div class="code">a, b, c = 1, 2.5, "Hi"
+print(a, b, c)
+p = q = 0
+print(p, q)
+x, y = 5, 9
+x, y = y, x
+print(x, y)</div><div class="code out">1 2.5 Hi
+0 0
+9 5</div><ul class="pt"><li><code>a, b, c = 1, 2.5, "Hi"</code> gives each name its own value, in order. The number of names and values must match.</li><li><code>p = q = 0</code> gives the <b>same value</b> to both names.</li><li><code>x, y = y, x</code> swaps two values in one line.</li></ul>
+<h3 class="r">4.6 Dynamic Typing</h3>
+<div class="box p"><span class="lbl l1">Definition</span> Python is <b>dynamically typed</b>: you never declare a type. The <span class="hl">value</span> decides the type, and the same name can later hold a value of another type.</div>
+<div class="code">x = 10
+print(x, type(x))
+x = "ten"
+print(x, type(x))
+x = 2.5
+print(x, type(x))</div><div class="code out">10 &lt;class 'int'&gt;
+ten &lt;class 'str'&gt;
+2.5 &lt;class 'float'&gt;</div><p><code>type(x)</code> tells the type of the value that <code>x</code> holds right now. <span class="lbl l1">Mistakes</span> Forgetting that a name can change type: after <code>x = "ten"</code>, <code>x + 1</code> is a TypeError.</p>
+<h3 class="o">4.7 Variable vs Its Value</h3>
+<div class="code">a = 10
+b = a
+a = 20
+print(a, b)</div><div class="code out">20 10</div><p><span class="lbl l3">Steps</span> <code>b = a</code> copies the <i>value</i> 10 into <code>b</code>. Later <code>a = 20</code> points <code>a</code> at a new value; <code>b</code> still holds 10. Changing one name does not change the other. A variable is only a name pointing to a value.</p>
+<h3 class="pu">4.8 Common Variable Errors</h3>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>Error message</th><th>Fix</th></tr>
+<tr><td><code>print(score)</code> before creating it</td><td>NameError: name 'score' is not defined</td><td class="ok"><code>score = 90</code> first</td></tr>
+<tr><td><code>Score</code> vs <code>score</code> (wrong capitals)</td><td>NameError: name 'Score' is not defined</td><td class="ok">use exactly the same spelling</td></tr>
+<tr><td><code>my age = 5</code></td><td>SyntaxError: invalid syntax (space in a name)</td><td class="ok"><code>my_age = 5</code></td></tr>
+<tr><td><code>1name = 5</code></td><td>SyntaxError: invalid decimal literal</td><td class="ok"><code>name1 = 5</code></td></tr>
+<tr><td><code>class = 5</code></td><td>SyntaxError: invalid syntax (keyword)</td><td class="ok"><code>class_name = 5</code></td></tr>
+<tr><td><code>20 = age</code></td><td>SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?</td><td class="ok"><code>age = 20</code> (name on the left)</td></tr>
+<tr><td><code>a, b = 1, 2, 3</code></td><td>ValueError: too many values to unpack (expected 2)</td><td class="ok">match names to values</td></tr>
+<tr><td><code>print("age")</code> expecting 20</td><td>prints the word age</td><td class="ok"><code>print(age)</code></td></tr>
+</table></div>
+<span class="pg">5</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">5. Data Types</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> A <b>data type</b> tells Python <span class="hl">what kind of value</span> something is and which operations are allowed. <span class="lbl l2">Why</span> You can add two numbers, but you cannot add a number to a word.</div>
+<div class="grid"><div class="box bl"><b class="b">int</b><br>whole number<br><code>40, -5, 0</code><br><i>age, count</i></div><div class="box p"><b class="r">float</b><br>decimal number<br><code>99.99, 5.0</code><br><i>price, height</i></div><div class="box gr"><b class="g">str</b><br>text in quotes<br><code>"Riya", "98765"</code><br><i>name, phone</i></div><div class="box pr"><b class="pu">bool</b><br>True or False<br><code>True, 5 &gt; 3</code><br><i>is_logged_in</i></div></div>
+<div class="code">print(type(7))
+print(type(7.0))
+print(type("7"))
+print(type(True))</div><div class="code out">&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;</div><p><span class="lbl l4">Syntax</span> <code>type(value)</code> returns the data type. <span class="hp">Most beginner bugs = a number stored as text, so check <code>type()</code> first.</span></p>
+<h3 class="b">5.1 The Four Types in Detail</h3>
+<div class="sc"><table class="tb"><tr><th>Type</th><th>What it holds</th><th>Notes</th></tr>
+<tr><td><b>int</b></td><td>Whole numbers, positive, negative or zero</td><td>No size limit: <code>2 ** 100</code> works</td></tr>
+<tr><td><b>float</b></td><td>Numbers with a decimal point</td><td>Stored approximately (binary), so <code>0.1 + 0.2</code> is 0.30000000000000004. Also <code>1.5e3</code> means 1500.0</td></tr>
+<tr><td><b>str</b></td><td>Text: letters, digits, symbols, spaces in quotes</td><td><code>""</code> is the empty string; <code>"10"</code> is text, not a number</td></tr>
+<tr><td><b>bool</b></td><td>Only <code>True</code> or <code>False</code></td><td>Capital first letter. Comparisons give bool. <code>True</code> acts like 1 and <code>False</code> like 0</td></tr>
+</table></div>
+<div class="code">print(2 ** 100)
+print(0.1 + 0.2)
+print(1.5e3)
+print(5 &gt; 3, True + True)</div><div class="code out">1267650600228229401496703205376
+0.30000000000000004
+1500.0
+True 2</div><h3 class="r">5.2 Difference between 5, 5.0 and "5"</h3>
+<div class="sc"><table class="tb"><tr><th>Value</th><th>Type</th><th>Meaning</th><th>5 + 5 style result</th></tr>
+<tr><td><code>5</code></td><td>int</td><td>whole number</td><td><code>5 + 5</code> → 10</td></tr>
+<tr><td><code>5.0</code></td><td>float</td><td>decimal number, same size as 5</td><td><code>5.0 + 5.0</code> → 10.0</td></tr>
+<tr><td><code>"5"</code></td><td>str</td><td>a text character that looks like 5</td><td><code>"5" + "5"</code> → "55"</td></tr>
+</table></div>
+<div class="code">print(5 == 5.0)
+print(5 == "5")
+print(type(5), type(5.0), type("5"))
+print(5 + 5, 5.0 + 5.0, "5" + "5")</div><div class="code out">True
+False
+&lt;class 'int'&gt; &lt;class 'float'&gt; &lt;class 'str'&gt;
+10 10.0 55</div><p><span class="lbl l3">Steps</span> <code>5 == 5.0</code> is True: same number. <code>5 == "5"</code> is False: a number is never equal to text. Adding text <i>joins</i> it ("55"); adding numbers <i>calculates</i> (10).</p>
+<h3 class="o">5.3 Integer vs Float in Division</h3>
+<div class="code">print(10 / 2)
+print(10 // 2)
+print(type(10 / 2))</div><div class="code out">5.0
+5
+&lt;class 'float'&gt;</div><p><code>/</code> always gives a float. <code>//</code> on two ints gives an int. <span class="lbl l1">Mistakes</span> writing <code>true</code> or <code>false</code> (NameError; use <code>True</code> and <code>False</code>) · writing <code>"True"</code> in quotes, which is a string, not a bool · putting quotes around numbers you want to calculate with.</p>
+<span class="pg">6</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="o">6. Type Conversion &amp; Truthy / Falsy</h2></div>
+<div class="box pr"><span class="lbl l1">Definition</span> <b>Type conversion</b> means changing a value from one data type to another. When <b>you</b> ask for it with a function like <code>int()</code>, it is called <b>explicit conversion</b> or <b>type casting</b>. When <b>Python</b> does it by itself, it is <b>implicit conversion</b>.</div>
+<p><span class="lbl l2">Why needed</span> The data you get from users (<code>input()</code>) is always text. To calculate with it you must convert it to a number.</p>
+<h3 class="b">6.1 Implicit Conversion (automatic)</h3>
+<div class="code">x = 5 + 2.5
+print(x, type(x))
+print(True + 1)
+print(3 * 1.0)</div><div class="code out">7.5 &lt;class 'float'&gt;
+2
+3.0</div><p><span class="lbl l3">Steps</span> Python sees an int and a float and quietly turns the int into a float, because a float can keep the decimal part: the result is a float. A bool counts as 1 (True) or 0 (False) in maths. Python <b>never</b> mixes text and numbers on its own: that gives a TypeError.</p>
+<h3 class="r">6.2 Explicit Conversion (type casting)</h3>
+<div class="sc"><table class="tb"><tr><th>Function</th><th>Example</th><th>Result</th><th>Note</th></tr>
+<tr><td><b>int()</b></td><td><code>int("25")</code></td><td>25</td><td>text of a whole number → int</td></tr>
+<tr><td></td><td><code>int(3.9)</code>, <code>int(-3.9)</code></td><td>3, -3</td><td>cuts the decimal part (no rounding)</td></tr>
+<tr><td></td><td><code>int(True)</code></td><td>1</td><td></td></tr>
+<tr><td><b>float()</b></td><td><code>float(5)</code>, <code>float("2.5")</code></td><td>5.0, 2.5</td><td></td></tr>
+<tr><td><b>str()</b></td><td><code>str(25)</code>, <code>str(3.5)</code>, <code>str(True)</code></td><td>'25', '3.5', 'True'</td><td>anything → text</td></tr>
+<tr><td><b>bool()</b></td><td><code>bool(7)</code>, <code>bool(0)</code></td><td>True, False</td><td>see truthy and falsy below</td></tr>
+</table></div>
+<div class="code">text = "25"
+age = int(text)
+print(age + 5)
+print(text + "5")
+print(int(3.9), int(-3.9), round(3.9))
+print(float(5), str(25) + "!", int(True))</div><div class="code out">30
+255
+3 -3 4
+5.0 25! 1</div><p><span class="lbl l3">Steps</span> <code>int(text)</code> makes 25 a real number, so <code>+ 5</code> calculates 30. Without converting, <code>text + "5"</code> joins text: "255". <code>int()</code> cuts toward zero; use <code>round()</code> to round. <span class="lbl l4">Real use</span> <code>age = int(input("Age: "))</code> turns what the user typed into a number.</p>
+<p><span class="lbl l1">Mistakes</span> <code>int("abc")</code> and <code>int("3.5")</code> → <b>ValueError</b> (the text is the right <i>type</i> but not a valid whole number). Use <code>int(float("3.5"))</code> → 3.</p>
+<h3 class="g">6.3 Truthy and Falsy Values</h3>
+<div class="box gr"><span class="lbl l1">Idea</span> When Python needs a True/False answer, every value counts as one or the other. <b>Falsy</b> values act like False; everything else is <b>truthy</b>.</div>
+<div class="sc"><table class="tb"><tr><th>Falsy (acts as False)</th><th>Truthy (acts as True)</th></tr>
+<tr><td><code>False</code>, <code>0</code>, <code>0.0</code>, <code>""</code> (empty text), <code>None</code></td><td>any other number (<code>-5</code>, <code>0.1</code>), any non-empty text (<code>"0"</code>, <code>" "</code>, <code>"False"</code>), <code>True</code></td></tr>
+</table></div>
+<div class="code">print(bool(0), bool(0.0), bool(""))
+print(bool(7), bool(-1), bool("0"), bool(" "))</div><div class="code out">False False False
+True True True True</div><p>Note: <code>"0"</code> and <code>" "</code> are <b>not</b> empty, so they are truthy. <span class="lbl l4">Real use</span> checking whether a user typed anything.</p>
+<h3 class="o">6.4 Common TypeError Examples</h3>
+<p>A <b>TypeError</b> means: an operation was tried on a type that does not support it. The fix is nearly always a conversion.</p>
+<div class="sc"><table class="tb"><tr><th>Code</th><th>Error message</th><th>Fix</th></tr>
+<tr><td><code>10 + "5"</code></td><td>TypeError: unsupported operand type(s) for +: 'int' and 'str'</td><td class="ok"><code>10 + int("5")</code> → 15</td></tr>
+<tr><td><code>"5" + 10</code></td><td>TypeError: can only concatenate str (not "int") to str</td><td class="ok"><code>"5" + str(10)</code> → 510</td></tr>
+<tr><td><code>"Age: " + 20</code></td><td>TypeError: can only concatenate str (not "int") to str</td><td class="ok"><code>"Age: " + str(20)</code></td></tr>
+<tr><td><code>"Hi" * "3"</code></td><td>TypeError: can't multiply sequence by non-int of type 'str'</td><td class="ok"><code>"Hi" * 3</code></td></tr>
+<tr><td><code>"abc" - 1</code></td><td>TypeError: unsupported operand type(s) for -: 'str' and 'int'</td><td class="ok">text cannot be subtracted</td></tr>
+</table></div>
+<span class="pg">7</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="r">7. Operators: Arithmetic</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> An <b>operator</b> is a symbol that performs an action. <b>Operands</b> are the values it works on. Together they form an <span class="hl">expression</span>, which Python calculates to one result.</div>
+<p><span class="lbl l5">In easy words</span> Python has <b>seven groups</b> of operators: arithmetic, comparison, logical, assignment, membership, identity and bitwise. This page: arithmetic.</p>
+<div class="flow"><b class="bl">17</b><b class="p">+</b><b class="bl">5</b>&nbsp;← operand, <span class="r">operator</span>, operand = <b>expression</b> → 22</div>
+<div class="code">a = 17
+b = 5
+print(a + b, a - b, a * b)
+print(a / b, a // b, a % b)
+print(a ** 2)</div><div class="code out">22 12 85
+3.4 3 2
+289</div><div class="sc"><table class="tb"><tr><th>Op</th><th>Name &amp; meaning</th><th>Example → Output</th><th>Real use</th></tr>
+<tr><td><b>+</b></td><td>Addition</td><td>12 + 8 → 20</td><td>bill total</td></tr>
+<tr><td><b>-</b></td><td>Subtraction</td><td>3 - 10 → -7</td><td>balance left</td></tr>
+<tr><td><b>*</b></td><td>Multiplication</td><td>6 * 7 → 42</td><td>price × quantity</td></tr>
+<tr><td><b>/</b></td><td>Division: <span class="hl">always a float</span></td><td>10 / 2 → 5.0, 7 / 2 → 3.5</td><td>average</td></tr>
+<tr><td><b>//</b></td><td>Floor division: whole-number part</td><td>7 // 2 → 3, 7.5 // 2 → 3.0</td><td>full packs</td></tr>
+<tr><td><b>%</b></td><td>Modulus: remainder</td><td>15 % 5 → 0, 5 % 7 → 5</td><td>even / odd</td></tr>
+<tr><td><b>**</b></td><td>Exponent: power</td><td>2 ** 3 → 8, 9 ** 0.5 → 3.0</td><td>area, interest</td></tr>
+</table></div>
+<h3 class="r">7.1 Difference between / and //</h3>
+<div class="sc"><table class="tb"><tr><th></th><th><code>/</code> true division</th><th><code>//</code> floor division</th></tr>
+<tr><td>Result of 17 and 5</td><td>3.4 (exact answer)</td><td>3 (whole part only)</td></tr>
+<tr><td>Type with ints</td><td>always float: 10 / 2 → 5.0</td><td>int: 10 // 2 → 5</td></tr>
+<tr><td>Type with a float</td><td>float</td><td>float: 10.0 // 2 → 5.0</td></tr>
+<tr><td>Use when</td><td>you need the exact value (average)</td><td>you need whole units (full boxes, hours)</td></tr>
+</table></div>
+<pre class="code" style="margin:6px 0">      3        17 / 5  = 3.4  (exact, float)
+    +---      17 // 5 = 3    (quotient only)
+  5 | 17      17 % 5  = 2    (remainder only)
+     15
+     --       Check: 5 x 3 + 2 = 17
+      2  &lt;- remainder</pre><h3 class="g">7.2 Difference between % and **</h3>
+<p>They look similar but do different jobs. <code>%</code> is <b>modulus</b>: it gives what is <i>left over</i> after division. <code>**</code> is <b>power</b>: it multiplies a number by itself.</p>
+<div class="sc"><table class="tb"><tr><th></th><th><code>%</code> modulus</th><th><code>**</code> exponent</th></tr>
+<tr><td>Meaning</td><td>remainder after dividing</td><td>base raised to a power</td></tr>
+<tr><td>Example</td><td>17 % 5 → 2 (17 = 5×3 + 2)</td><td>2 ** 5 → 32 (2×2×2×2×2)</td></tr>
+<tr><td>Typical use</td><td>even/odd (<code>n % 2</code>), clock, wrap-around</td><td>squares, cubes, roots (<code>x ** 0.5</code>), interest</td></tr>
+</table></div>
+<div class="code">print(17 % 5, 2 ** 5)
+print(8 % 2, 7 % 2)
+print(4 ** 0.5, 2 ** -1)</div><div class="code out">2 32
+0 1
+2.0 0.5</div><p><span class="lbl l3">Steps</span> <code>8 % 2</code> = 0 (even), <code>7 % 2</code> = 1 (odd). A power of 0.5 is a square root. A negative power gives a fraction: <code>2 ** -1</code> = 1/2 = 0.5.</p>
+<p><span class="lbl l1">Mistakes</span> <code>2^3</code> gives <b>1</b> (<code>^</code> is bitwise XOR, not power); use <code>2**3</code> · expecting an int from <code>/</code> · <code>10 / 0</code> → ZeroDivisionError (page 26).</p>
+<span class="pg">8</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="o">7. Operators: Arithmetic (continued)</h2></div>
+<h3 class="o" style="margin-top:0">7.3 // and % with Negative Numbers</h3>
+<div class="box p"><span class="lbl l1">Rule</span> <code>//</code> <b>floors</b>: it rounds the answer <b>down toward minus infinity</b> (the smaller number), not toward zero. <code>%</code> is then chosen so that this always holds: <b>a == (a // b) * b + (a % b)</b>.</div>
+<div class="code">print(7 // 2, -7 // 2)
+print(7 // -2, -7 // -2)
+print(7 % 2, -7 % 2, 7 % -2, -7 % -2)
+print(int(-7 / 2))</div><div class="code out">3 -4
+-4 3
+1 1 -1 -1
+-3</div><div class="sc"><table class="tb"><tr><th>Expression</th><th>Exact answer</th><th>Floor (//)</th><th>Remainder (%)</th><th>Check: (//)×b + (%)</th></tr>
+<tr><td><code>-7 // 2</code>, <code>-7 % 2</code></td><td>-3.5</td><td><b>-4</b> (down, not -3)</td><td><b>1</b></td><td>-4×2 + 1 = -7 ✓</td></tr>
+<tr><td><code>7 // -2</code>, <code>7 % -2</code></td><td>-3.5</td><td><b>-4</b></td><td><b>-1</b></td><td>-4×-2 + -1 = 7 ✓</td></tr>
+<tr><td><code>-7 // -2</code>, <code>-7 % -2</code></td><td>3.5</td><td>3</td><td><b>-1</b></td><td>3×-2 + -1 = -7 ✓</td></tr>
+</table></div>
+<p><span class="lbl l3">Steps</span> For <code>-7 // 2</code> the exact answer is -3.5. The next whole number <i>below</i> is -4, so the quotient is -4. Then the remainder must make up the rest: -7 = 2 × (-4) + <b>1</b>. A simple trick: the sign of <code>%</code> follows the <b>right-hand number</b> (the divisor). <span class="lbl l1">Mistakes</span> expecting <code>-7 // 2</code> to be -3. If you want to cut towards zero use <code>int(-7 / 2)</code> → -3.</p>
+<h3 class="b">7.4 Basic Calculations</h3>
+<p><span class="lbl l2">Why needed</span> Every bill, grade and report is a calculation. Use variables for the numbers so formulas are easy to read.</p>
+<div class="code">minutes = 135
+hours = minutes // 60
+left = minutes % 60
+print(hours, "hours", left, "minutes")
+print(17 // 5, 17 % 5)</div><div class="code out">2 hours 15 minutes
+3 2</div><p><span class="lbl l3">Steps</span> 135 ÷ 60 → quotient 2 (hours), remainder 15 (minutes). Rule: <b>dividend = divisor × quotient + remainder</b>. Sharing 17 chocolates among 5: 3 each, 2 left.</p>
+<div class="code">p = 5000
+r = 8
+t = 2
+print(p * r * t / 100)      <i># simple interest</i>
+l = 12
+w = 5
+print(l * w, 2 * (l + w))   <i># area, perimeter</i>
+c = 40
+print(c * 9 / 5 + 32)       <i># Celsius to Fahrenheit</i></div><div class="code out">800.0
+60 34
+104.0</div><h3 class="g">Average: brackets matter</h3>
+<div class="code">print(60 + 90 + 30 / 3)     <i># wrong</i>
+print((60 + 90 + 30) / 3)   <i># right</i></div><div class="code out">160.0
+60.0</div><p>Wrong: only 30 is divided by 3 (30 / 3 = 10.0, then 60 + 90 + 10). Right: add first (inside brackets), then divide.</p>
+<div class="sc"><table class="tb"><tr><th>Operation</th><th>Result type</th><th>Example</th></tr>
+<tr><td>int + - * int</td><td>int</td><td>4 * 3 → 12</td></tr>
+<tr><td>int / int</td><td>float</td><td>10 / 5 → 2.0</td></tr>
+<tr><td>int // int, int % int</td><td>int</td><td>10 // 3 → 3</td></tr>
+<tr><td>int ** (positive int)</td><td>int</td><td>2 ** 3 → 8</td></tr>
+<tr><td>Any float involved</td><td>float</td><td>4 + 2.0 → 6.0</td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> Forgetting brackets · expecting 3 from <code>10 / 3</code> (it is 3.3333333333333335) · mixing text and numbers: <code>"Total: " + 20</code> is a TypeError; use <code>print("Total:", 20)</code>.</p>
+<span class="pg">9</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="b">8. Operators: Comparison &amp; Logical</h2></div>
+<h3 class="r" style="margin-top:0">8.1 Comparison (Relational) Operators</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> Compare two values; the result is always <span class="hl">True or False</span> (a bool). <span class="lbl l2">Why</span> Programs make decisions from comparisons.</div>
+<div class="code">a = 10
+b = 20
+print(a == b, a != b)
+print(a &gt; b, a &lt; b)
+print(a &gt;= 10, a &lt;= 5)</div><div class="code out">False True
+False True
+True False</div><div class="sc"><table class="tb"><tr><th>Op</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+<tr><td>==</td><td>equal to</td><td>10 == 20</td><td>False</td></tr>
+<tr><td>!=</td><td>not equal to</td><td>10 != 20</td><td>True</td></tr>
+<tr><td>></td><td>greater than</td><td>10 &gt; 20</td><td>False</td></tr>
+<tr><td>&lt;</td><td>less than</td><td>10 &lt; 20</td><td>True</td></tr>
+<tr><td>&gt;=</td><td>greater than or equal</td><td>10 &gt;= 10</td><td>True</td></tr>
+<tr><td>&lt;=</td><td>less than or equal</td><td>10 &lt;= 5</td><td>False</td></tr>
+</table></div>
+<p><span class="lbl l4">Also</span> <code>"apple" == "apple"</code> True · <code>"a" == "A"</code> False (capitals matter) · <code>10 == "10"</code> False (int vs str) · <code>"apple" &lt; "banana"</code> True (alphabetical order) · <b>chained</b>: <code>1 &lt; 5 &lt; 10</code> True (means <code>1 &lt; 5 and 5 &lt; 10</code>).</p>
+<h3 class="g">8.2 Difference between = and ==</h3>
+<div class="sc"><table class="tb"><tr><th></th><th><code>=</code></th><th><code>==</code></th></tr>
+<tr><td>Name</td><td>assignment operator</td><td>equality (comparison) operator</td></tr>
+<tr><td>Job</td><td><b>stores</b> a value in a variable</td><td><b>asks</b> whether two values are equal</td></tr>
+<tr><td>Gives</td><td>nothing to print (a statement)</td><td>True or False</td></tr>
+<tr><td>Example</td><td><code>x = 5</code> → x holds 5</td><td><code>x == 5</code> → True</td></tr>
+</table></div>
+<div class="code">x = 5
+print(x == 5)
+print(x == 6)</div><div class="code out">True
+False</div><p><span class="lbl l1">Mistakes</span> Writing <code>x = 5</code> when you wanted to compare. Python reports a SyntaxError if you use <code>=</code> where a comparison is needed inside a condition.</p>
+<h3 class="b">8.3 Logical Operators</h3>
+<div class="box gr"><span class="lbl l1">Definition</span> Combine conditions. <b>and</b>: both must be True · <b>or</b>: at least one True · <b>not</b>: reverses the answer.</div>
+<div class="sc"><table class="tb"><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+<tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+<tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+<tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+<tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+</table></div>
+<div class="code">age = 20
+print(age &gt;= 18 and age &lt;= 60)
+x = 5
+print(x &lt; 3 or x &gt; 4)
+print(not (5 &gt; 3))
+print(True or False and False)</div><div class="code out">True
+True
+False
+True</div><p><span class="lbl l3">Steps</span> Line 1: both parts True → True. Line 2: first False, second True → <code>or</code> gives True. Line 4: <code>and</code> goes first (False and False = False), then True or False = True. Priority: <span class="hl">not &gt; and &gt; or</span>.</p>
+<p><span class="lbl l1">Mistakes</span> <code>age &gt;= 18 and &lt;= 60</code> → SyntaxError; write the variable in both parts. <span class="lbl l4">Real use</span> Login: username correct <b>and</b> password correct.</p>
+<h3 class="pu">8.4 Logical vs Bitwise Operators</h3>
+<div class="sc"><table class="tb"><tr><th></th><th>Logical <code>and  or  not</code></th><th>Bitwise <code>&amp;  |  ~</code></th></tr>
+<tr><td>Works on</td><td>whole <b>truth values</b> (True/False)</td><td>the individual <b>bits</b> of integers</td></tr>
+<tr><td><code>5</code> and <code>3</code></td><td><code>5 and 3</code> → 3 (both truthy, gives the last)</td><td><code>5 &amp; 3</code> → 1 (bit by bit)</td></tr>
+<tr><td>Not</td><td><code>not 5</code> → False</td><td><code>~5</code> → -6</td></tr>
+<tr><td>Stops early?</td><td>Yes (short-circuit)</td><td>No, always both sides</td></tr>
+<tr><td>Use for</td><td>conditions, decisions</td><td>flags, masks, low-level work</td></tr>
+</table></div>
+<p><span class="lbl l3">Good to know</span> <code>and</code>/<code>or</code> return one of the original values, not always True/False: <code>0 or "hi"</code> → "hi". They also <b>short-circuit</b>: in <code>False and x</code>, Python never looks at <code>x</code>. Use <code>and</code> / <code>or</code> for conditions, never <code>&amp;</code> / <code>|</code>.</p>
+<span class="pg">10</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">9. Operators: Assignment, Membership, Identity</h2></div>
+<h3 class="o" style="margin-top:0">9.1 Assignment Operators</h3>
+<div class="box y"><span class="lbl l1">Definition</span> Store or update a variable. <code>x += 5</code> is short for <code>x = x + 5</code>. <span class="lbl l2">Why</span> Shorter, cleaner updates (counters, totals).</div>
+<div class="sc"><table class="tb"><tr><th>Op</th><th>Same as</th><th>x before → after (each row starts fresh)</th></tr>
+<tr><td>=</td><td>assign</td><td>x = 10 → 10</td></tr>
+<tr><td>+=</td><td>x = x + 5</td><td>10 → 15</td></tr>
+<tr><td>-=</td><td>x = x - 3</td><td>15 → 12</td></tr>
+<tr><td>*=</td><td>x = x * 2</td><td>12 → 24</td></tr>
+<tr><td>/=</td><td>x = x / 4</td><td>24 → 6.0 (always float)</td></tr>
+<tr><td>//=</td><td>x = x // 4</td><td>26 → 6</td></tr>
+<tr><td>%=</td><td>x = x % 5</td><td>17 → 2</td></tr>
+<tr><td>**=</td><td>x = x ** 3</td><td>2 → 8</td></tr>
+</table></div>
+<div class="code">x = 10
+x += 5
+print(x)
+x *= 2
+print(x)
+x /= 3
+print(x)
+x //= 4
+print(x)
+x **= 2
+print(x)</div><div class="code out">15
+30
+10.0
+2.0
+4.0</div><p><span class="lbl l1">Mistakes</span> <code>x =+ 5</code> just sets x to +5; write <code>x += 5</code>. Using <code>x += 1</code> before x exists → NameError. <code>x =+ 5</code> and <code>x += 5</code> look alike but are very different.</p>
+<h3 class="b">9.2 Membership Operators</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> <code>in</code> and <code>not in</code> check whether a value is present inside a sequence (such as text). Result: True or False.</div>
+<div class="code">print("a" in "apple", "z" in "apple")
+print("py" in "python", "Py" in "python")
+print("z" not in "apple")</div><div class="code out">True False
+True False
+True</div><p><span class="lbl l3">Steps</span> Python scans the text for that exact piece; the search is <span class="hp">case-sensitive</span>, which is why "Py" is not found. <span class="lbl l1">Mistakes</span> <code>5 in 12345</code> → TypeError: argument of type 'int' is not iterable; use <code>"5" in "12345"</code>. <span class="lbl l4">Real use</span> check if "@" is in an email.</p>
+<h3 class="r">9.3 Identity Operators</h3>
+<div class="box p"><span class="lbl l1">Definition</span> <code>is</code> / <code>is not</code> check whether two names point to the <span class="hl">same object in memory</span>. <code>==</code> checks only whether the <i>values</i> are equal.</div>
+<div class="code">a = [1, 2]
+b = [1, 2]
+c = a
+print(a == b)
+print(a is b)
+print(a is c)
+print(a is not b)
+x = None
+print(x is None)</div><div class="code out">True
+False
+True
+True
+True</div><p><span class="lbl l3">Steps</span> (<code>[1, 2]</code> is a list, a later topic.) <code>a</code> and <code>b</code> are two separate lists with equal contents: <code>==</code> True, <code>is</code> False. <code>c = a</code> gives a second name to the <i>same</i> list, so <code>a is c</code> is True.</p>
+<h3 class="pu">9.4 Difference between == and is</h3>
+<div class="sc"><table class="tb"><tr><th></th><th><code>==</code></th><th><code>is</code></th></tr>
+<tr><td>Checks</td><td>same <b>value</b></td><td>same <b>object</b> (same memory)</td></tr>
+<tr><td>Analogy</td><td>two identical books</td><td>the very same book</td></tr>
+<tr><td>Use for</td><td>numbers, text, almost everything</td><td>mainly <code>x is None</code></td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> Using <code>is</code> to compare numbers or strings. It may seem to work (<code>256 is 256</code>) because Python reuses some small objects, but that is an <b>implementation detail</b> and unreliable; newer Python even warns about <code>is</code> with a literal. Use <code>==</code>.</p>
+<span class="pg">11</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">10. Binary Number System</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> The <b>binary number system</b> is base 2: it uses only the two digits <b>0</b> and <b>1</b> (called <b>bits</b>). Our normal decimal system is base 10 and uses digits 0 to 9.</div>
+<p><span class="lbl l2">Why needed</span> A computer is built from billions of tiny switches that are either <b>off (0)</b> or <b>on (1)</b>. So numbers, text, pictures and sound are all stored as 0s and 1s. <b>8 bits = 1 byte.</b></p>
+<h3 class="r">10.1 Place Values</h3>
+<p>In decimal each place is worth 10× the one on its right (1, 10, 100...). In binary each place is worth <b>2×</b> the one on its right.</p>
+<pre class="code" style="margin:6px 0">place value:  128   64   32   16    8    4    2    1
+13 in binary:   0    0    0    0    1    1    0    1   → 8 + 4 + 1 = 13
+25 in binary:   0    0    0    1    1    0    0    1   → 16 + 8 + 1 = 25</pre><h3 class="g">10.2 Binary → Decimal (add the place values)</h3>
+<pre class="code" style="margin:6px 0">10110 (binary)
+ 1×16 + 0×8 + 1×4 + 1×2 + 0×1
+ = 16 + 0 + 4 + 2 + 0
+ = 22</pre><p>Rule: write the place values under each bit, then <span class="hl">add the values where the bit is 1</span>.</p>
+<h3 class="o">10.3 Decimal → Binary (divide by 2)</h3>
+<p>Divide by 2 again and again, note each remainder, stop at 0, then read the remainders <span class="hl">from bottom to top</span>.</p>
+<div class="grid"><div class="box y"><pre class="code" style="margin:0">13/2 = 6 r1
+ 6/2 = 3 r0
+ 3/2 = 1 r1
+ 1/2 = 0 r1
+up: 1101</pre></div><div class="box bl"><pre class="code" style="margin:0">25/2 = 12 r1
+12/2 =  6 r0
+ 6/2 =  3 r0
+ 3/2 =  1 r1
+ 1/2 =  0 r1
+up: 11001</pre></div></div>
+<p><code>r</code> means remainder. Read the remainders <b>upward</b> (bottom to top).</p>
+<h3 class="pu">10.4 Binary of Common Numbers</h3>
+<div class="sc"><table class="tb"><tr><th>Decimal</th><th>Binary</th><th>Decimal</th><th>Binary</th><th>Decimal</th><th>Binary</th></tr>
+<tr><td>0</td><td>0</td><td>6</td><td>110</td><td>12</td><td>1100</td></tr>
+<tr><td>1</td><td>1</td><td>7</td><td>111</td><td>13</td><td>1101</td></tr>
+<tr><td>2</td><td>10</td><td>8</td><td>1000</td><td>15</td><td>1111</td></tr>
+<tr><td>3</td><td>11</td><td>9</td><td>1001</td><td>16</td><td>10000</td></tr>
+<tr><td>4</td><td>100</td><td>10</td><td>1010</td><td>255</td><td>11111111</td></tr>
+<tr><td>5</td><td>101</td><td>11</td><td>1011</td><td>256</td><td>100000000</td></tr>
+</table></div>
+<div class="code">print(bin(13), bin(5), bin(255))
+print(int("1101", 2), int("10110", 2))
+print(0b1101)
+print(f"{5:04b}", f"{13:08b}")</div><div class="code out">0b1101 0b101 0b11111111
+13 22
+13
+0101 00001101</div><p><span class="lbl l3">Steps</span> <code>bin(n)</code> gives the binary text; the leading <code>0b</code> only means "this is binary", so 5 is <code>101</code>. <code>int("1101", 2)</code> reads text as base 2. <code>0b1101</code> typed in code is the number 13. <code>f"{5:04b}"</code> shows 5 in binary padded with zeros to width 4: <code>0101</code> (page 22 explains f-string formats).</p>
+<p><span class="lbl l1">Mistakes</span> Reading the remainders from top to bottom (gives the number reversed) · forgetting leading zeros when lining up bits for bitwise work · thinking <code>0b101</code> contains the digit b.</p>
+<p><span class="lbl l4">Real use</span> Each extra bit doubles the count of values: 8 bits give 2⁸ = 256 values (0 to 255). That is why colours use values from 0 to 255.</p>
+<span class="pg">12</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">11. Bitwise Operators: AND, OR, XOR</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> <b>Bitwise operators</b> work on the <b>binary bits</b> of integers, one bit position at a time. <span class="lbl l2">Why</span> Used for flags, permissions, masks and low-level logic. Python has six: <b>&amp; | ^ ~ &lt;&lt; &gt;&gt;</b>.</div>
+<h3 class="r">11.1 Truth table for &amp; | ^</h3>
+<div class="sc"><table class="tb"><tr><th>A</th><th>B</th><th>A &amp; B (AND)</th><th>A | B (OR)</th><th>A ^ B (XOR)</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+</table></div>
+<p><b class="b">AND</b> = 1 only if <b>both</b> bits are 1 · <b class="g">OR</b> = 1 if <b>any</b> bit is 1 · <b class="r">XOR</b> = 1 only if the bits <span class="hl">differ</span>.</p>
+<h3 class="g">11.2 Step by step: line up the bits, compare each column</h3>
+<div class="grid"><div class="box bl"><pre class="code" style="margin:0">5 &amp; 3
+  0101
+&amp; 0011
+------
+  0001 = 1</pre></div><div class="box gr"><pre class="code" style="margin:0">6 | 3
+  0110
+| 0011
+------
+  0111 = 7</pre></div><div class="box p"><pre class="code" style="margin:0">5 ^ 3
+  0101
+^ 0011
+------
+  0110 = 6</pre></div></div>
+<div class="code">print(5 &amp; 3, 6 | 3, 5 ^ 3)
+print(12 &amp; 10, 12 | 10, 12 ^ 10)</div><div class="code out">1 7 6
+8 14 6</div><p><span class="lbl l3">Steps (5 &amp; 3)</span> 5 = 101 and 3 = 011. Write both with the same number of bits (0101, 0011). Column by column: 0&amp;0 = 0, 1&amp;0 = 0, 0&amp;1 = 0, 1&amp;1 = 1 → 0001 → decimal <b>1</b>.</p>
+<pre class="code" style="margin:6px 0">12 &amp; 10      12 | 10      12 ^ 10
+  1100         1100         1100
+&amp; 1010       | 1010       ^ 1010
+------       ------       ------
+  1000 = 8     1110 = 14    0110 = 6</pre><h3 class="o">11.3 Handy Facts</h3>
+<div class="sc"><table class="tb"><tr><th>Idea</th><th>Example</th><th>Why</th></tr>
+<tr><td>Odd or even</td><td><code>7 &amp; 1</code> → 1 (odd), <code>8 &amp; 1</code> → 0 (even)</td><td>the last bit of an odd number is 1</td></tr>
+<tr><td>Same number twice</td><td><code>x ^ x</code> → 0</td><td>every bit is equal, so XOR gives 0</td></tr>
+<tr><td>XOR with 0</td><td><code>x ^ 0</code> → x</td><td>0 changes nothing</td></tr>
+<tr><td>Flags / permissions</td><td><code>flags | 4</code> turns bit 2 on</td><td>OR with a 1 forces that bit to 1</td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> <code>&amp;</code> is <b>not</b> <code>and</code>: <code>5 &amp; 3</code> → 1 but <code>5 and 3</code> → 3 · <code>^</code> is XOR, <b>not</b> power · not lining up the bits (pad with leading 0s) · <code>a == 1 &amp; b == 2</code> does not mean what you think, because <code>&amp;</code> ranks above <code>==</code> (page 15); use <code>and</code>.</p>
+<span class="pg">13</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="r">11. Bitwise Operators: NOT and Shifts</h2></div>
+<h3 class="r" style="margin-top:0">11.4 Bitwise NOT (~)</h3>
+<div class="box p"><span class="lbl l1">Definition</span> <code>~x</code> <b>flips every bit</b>: 0 becomes 1 and 1 becomes 0. In Python the result is always <span class="hl">-(x + 1)</span>.</div>
+<pre class="code" style="margin:6px 0">~5  (shown with 8 bits)
+  0000 0101   (5)
+  1111 1010   (every bit flipped)
+
+In 8-bit two's complement
+1111 1010 means -6.
+So  ~5 = -6</pre><p><span class="lbl l5">In easy words</span> Computers store negative numbers with a method called <b>two's complement</b>: in 8 bits the pattern 11111010 stands for 256 - 6 = 250, which is used to mean -6. Python integers have no fixed size, so you do not see the extra 1s; just remember the formula <b>~x = -x - 1</b>.</p>
+<div class="code">print(~5, ~0, ~1, ~-1, ~-6)
+print(bin(~5))
+print(~5 == -5 - 1)</div><div class="code out">-6 -1 -2 0 5
+-0b110
+True</div><div class="sc"><table class="tb"><tr><th>x</th><th>~x</th><th>Check: -(x+1)</th></tr>
+<tr><td>0</td><td>-1</td><td>-(0+1) = -1</td></tr>
+<tr><td>1</td><td>-2</td><td>-(1+1) = -2</td></tr>
+<tr><td>5</td><td>-6</td><td>-(5+1) = -6</td></tr>
+<tr><td>-1</td><td>0</td><td>-(-1+1) = 0</td></tr>
+<tr><td>-6</td><td>5</td><td>-(-6+1) = 5</td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> Expecting <code>~5</code> to be 2 (that needs a fixed 3-bit width) · confusing <code>~</code> (bitwise) with <code>not</code> (logical): <code>not 5</code> → False but <code>~5</code> → -6.</p>
+<h3 class="g">11.5 Left Shift (&lt;&lt;)</h3>
+<div class="box gr"><span class="lbl l1">Definition</span> <code>x &lt;&lt; n</code> moves all bits <b>n places to the left</b> and fills the right with 0s. Each shift <span class="hl">doubles</span> the number: <b>x &lt;&lt; n = x × 2ⁿ</b>.</div>
+<div class="grid"><div class="box gr"><pre class="code" style="margin:0">5 &lt;&lt; 1
+  101  →  1010
+  = 10 (5x2)</pre></div><div class="box gr"><pre class="code" style="margin:0">5 &lt;&lt; 2
+  101  →  10100
+  = 20 (5x4)</pre></div><div class="box gr"><pre class="code" style="margin:0">3 &lt;&lt; 3
+  11  →  11000
+  = 24 (3x8)</pre></div></div>
+<h3 class="b">11.6 Right Shift (&gt;&gt;)</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> <code>x &gt;&gt; n</code> moves all bits <b>n places to the right</b>. The bits that fall off the right end are lost. Each shift <span class="hl">halves</span> the number, rounding down: <b>x &gt;&gt; n = x // 2ⁿ</b>.</div>
+<div class="grid"><div class="box bl"><pre class="code" style="margin:0">13 &gt;&gt; 1
+  1101 → 110
+  = 6 (13//2)</pre></div><div class="box bl"><pre class="code" style="margin:0">13 &gt;&gt; 2
+  1101 → 11
+  = 3 (13//4)</pre></div><div class="box bl"><pre class="code" style="margin:0">20 &gt;&gt; 2
+  10100 → 101
+  = 5 (20//4)</pre></div></div>
+<div class="code">print(5 &lt;&lt; 1, 5 &lt;&lt; 2, 3 &lt;&lt; 3, 1 &lt;&lt; 4)
+print(13 &gt;&gt; 1, 13 &gt;&gt; 2, 20 &gt;&gt; 2)
+print(-8 &gt;&gt; 1, -7 &gt;&gt; 1)</div><div class="code out">10 20 24 16
+6 3 5
+-4 -4</div><p><span class="lbl l3">Steps</span> <code>1 &lt;&lt; 4</code> = 1 × 2⁴ = 16, a quick way to make a power of 2. <code>13 &gt;&gt; 1</code>: 1101 → 110 = 6 (the last 1 falls off, so 6.5 becomes 6). For negatives the shift also rounds <b>down</b>: <code>-7 &gt;&gt; 1</code> is -4, just like <code>-7 // 2</code>.</p>
+<h3 class="o">11.7 All Six Bitwise Operators</h3>
+<div class="sc"><table class="tb"><tr><th>Op</th><th>Name</th><th>Rule</th><th>Example</th><th>Result</th></tr>
+<tr><td>&amp;</td><td>AND</td><td>1 if both bits are 1</td><td>5 &amp; 3</td><td>1</td></tr>
+<tr><td>|</td><td>OR</td><td>1 if any bit is 1</td><td>6 | 3</td><td>7</td></tr>
+<tr><td>^</td><td>XOR</td><td>1 if bits differ</td><td>5 ^ 3</td><td>6</td></tr>
+<tr><td>~</td><td>NOT</td><td>flip bits; -(x+1)</td><td>~5</td><td>-6</td></tr>
+<tr><td>&lt;&lt;</td><td>left shift</td><td>x × 2ⁿ</td><td>5 &lt;&lt; 2</td><td>20</td></tr>
+<tr><td>&gt;&gt;</td><td>right shift</td><td>x // 2ⁿ</td><td>20 &gt;&gt; 2</td><td>5</td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> A negative shift count (<code>1 &lt;&lt; -1</code>) → ValueError: negative shift count · using <code>^</code> for power (<code>2 ^ 3</code> = 1) · using <code>&lt;&lt;</code> on a float → TypeError (shifts need integers).</p>
+<span class="pg">14</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="b">12. Operator Precedence &amp; Associativity</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> <b>Precedence</b> decides <b>which operator runs first</b> when an expression has several. <b>Associativity</b> decides the order when operators have the <b>same</b> precedence.</div>
+<p><span class="lbl l2">Why needed</span> <code>2 + 3 * 4</code> could be 20 or 14. Python follows fixed rules so the answer is always the same (14).</p>
+<h3 class="r">12.1 Precedence Table (highest → lowest)</h3>
+<div class="sc"><table class="tb"><tr><th>Level</th><th>Operators</th><th>Name</th><th>Same level runs</th></tr>
+<tr><td>1 (highest)</td><td><code>( )</code></td><td>Parentheses</td><td>innermost first</td></tr>
+<tr><td>2</td><td><code>**</code></td><td>Exponentiation</td><td class="no"><b>right → left</b></td></tr>
+<tr><td>3</td><td><code>+x  -x  ~x</code></td><td>Unary plus, minus, bitwise NOT</td><td class="no">right → left</td></tr>
+<tr><td>4</td><td><code>*  /  //  %</code></td><td>Multiply, divide, floor divide, modulus</td><td>left → right</td></tr>
+<tr><td>5</td><td><code>+  -</code></td><td>Add, subtract</td><td>left → right</td></tr>
+<tr><td>6</td><td><code>&lt;&lt;  &gt;&gt;</code></td><td>Bitwise shifts</td><td>left → right</td></tr>
+<tr><td>7</td><td><code>&amp;</code></td><td>Bitwise AND</td><td>left → right</td></tr>
+<tr><td>8</td><td><code>^</code></td><td>Bitwise XOR</td><td>left → right</td></tr>
+<tr><td>9</td><td><code>|</code></td><td>Bitwise OR</td><td>left → right</td></tr>
+<tr><td>10</td><td><code>==  !=  &gt;  &lt;  &gt;=  &lt;=  is  is not  in  not in</code></td><td>Comparison, identity, membership</td><td>chained: <code>1 &lt; x &lt; 5</code></td></tr>
+<tr><td>11</td><td><code>not</code></td><td>Logical NOT</td><td class="no">right → left</td></tr>
+<tr><td>12</td><td><code>and</code></td><td>Logical AND</td><td>left → right</td></tr>
+<tr><td>13 (lowest)</td><td><code>or</code></td><td>Logical OR</td><td>left → right</td></tr>
+</table></div>
+<p>Below these come <code>if-else</code> expressions and, last of all, the assignment <code>=</code>: the right side is fully calculated first, then stored. Above <code>**</code> are things like <code>f(x)</code> and <code>x[0]</code>.</p>
+<h3 class="g">12.2 Easy Way to Remember</h3>
+<div class="flow"><b class="y">( )</b><u>➜</u><b class="p">**</b><u>➜</u><b class="gr">unary<br>- ~</b><u>➜</u><b class="bl">* / // %</b><u>➜</u><b class="y">+ -</b><u>➜</u><b class="pr">&lt;&lt; &gt;&gt;</b><u>➜</u><b class="p">&amp;  ^  |</b><u>➜</u><b class="gr">compare<br>is  in</b><u>➜</u><b class="bl">not  and  or</b></div>
+<p>Order of <b>themes</b>: brackets → powers → <b>maths</b> → <b>bits</b> → <b>comparisons</b> → <b>logic</b>. Bitwise operators sit <i>between</i> maths and comparison, which is why <code>5 &amp; 3 == 1</code> means <code>(5 &amp; 3) == 1</code>.</p>
+<h3 class="o">12.3 Associativity</h3>
+<div class="box y"><span class="lbl l1">Definition</span> When operators on the same level meet, <b>left-to-right</b> means the left one goes first; <b>right-to-left</b> means the right one goes first.</div>
+<div class="code">print(100 / 10 / 2)    <i># left to right</i>
+print(20 - 5 - 3)      <i># left to right</i>
+print(2 * 3 % 4)       <i># left to right</i>
+print(2 ** 3 ** 2)     <i># right to left</i>
+print(- -5, not not True)</div><div class="code out">5.0
+12
+2
+512
+5 True</div><div class="sc"><table class="tb"><tr><th>Expression</th><th>Order used</th><th>Steps</th><th>Result</th></tr>
+<tr><td><code>100 / 10 / 2</code></td><td>left → right</td><td>(100 / 10) = 10.0, then 10.0 / 2</td><td>5.0 (not 20.0)</td></tr>
+<tr><td><code>20 - 5 - 3</code></td><td>left → right</td><td>(20 - 5) = 15, then 15 - 3</td><td>12 (not 18)</td></tr>
+<tr><td><code>2 ** 3 ** 2</code></td><td>right → left</td><td>3 ** 2 = 9 first, then 2 ** 9</td><td>512 (not 64)</td></tr>
+<tr><td><code>- -5</code></td><td>right → left</td><td>the right minus gives -5, the left minus makes it 5</td><td>5</td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> Thinking <code>2 ** 3 ** 2</code> is 64. It is <b>512</b>, because <code>**</code> goes right to left. <span class="hg">When unsure, add parentheses; they cost nothing and make code easier to read.</span></p>
+<span class="pg">15</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">12. Precedence: Worked Examples</h2></div>
+<p>Every example below is evaluated step by step. Read the steps, then compare with the printed answer.</p>
+<div class="box y"><b>2 + 3 * 4 ** 2 - 1</b><pre class="code" style="margin:6px 0 2px">2 + 3 * 4 ** 2 - 1
+= 2 + 3 * 16 - 1      ** first
+= 2 + 48 - 1          * next
+= 50 - 1              + and - left to right
+= 49</pre><b class="g">Output: 49</b></div>
+<div class="box bl"><b>10 - 4 / 2 ** 2 * 3</b><pre class="code" style="margin:6px 0 2px">10 - 4 / 2 ** 2 * 3
+= 10 - 4 / 4 * 3      2 ** 2 = 4
+= 10 - 1.0 * 3        / before * (left to right)
+= 10 - 3.0            * next
+= 7.0</pre><b class="g">Output: 7.0</b></div>
+<div class="box gr"><b>10 % 4 ** 2 // 3</b><pre class="code" style="margin:6px 0 2px">10 % 4 ** 2 // 3
+= 10 % 16 // 3        4 ** 2 = 16
+= 10 // 3             % first (left to right)
+= 3</pre><b class="g">Output: 3</b></div>
+<div class="box p"><b>-3 ** 2</b><pre class="code" style="margin:6px 0 2px">-3 ** 2
+= -(3 ** 2)           ** is higher than unary minus
+= -9      Use (-3) ** 2 to get 9</pre><b class="g">Output: -9</b></div>
+<div class="box pr"><b>1 + 2 &lt;&lt; 3</b><pre class="code" style="margin:6px 0 2px">1 + 2 &lt;&lt; 3
+= (1 + 2) &lt;&lt; 3        + is higher than &lt;&lt;
+= 3 &lt;&lt; 3
+= 24</pre><b class="g">Output: 24</b></div>
+<div class="box y"><b>6 | 1 ^ 3 &amp; 2</b><pre class="code" style="margin:6px 0 2px">6 | 1 ^ 3 &amp; 2
+= 6 | 1 ^ (3 &amp; 2)     &amp; first: 011 &amp; 010 = 010 = 2
+= 6 | (1 ^ 2)         ^ next:  001 ^ 010 = 011 = 3
+= 6 | 3               | last:  110 | 011 = 111
+= 7</pre><b class="g">Output: 7</b></div>
+<div class="box bl"><b>5 + 3 &gt; 2 * 4</b><pre class="code" style="margin:6px 0 2px">5 + 3 &gt; 2 * 4
+= 8 &gt; 8               arithmetic before comparison
+= False</pre><b class="g">Output: False</b></div>
+<div class="box gr"><b>not 5 &gt; 3 or 2 &gt; 1 and 4 &gt; 9</b><pre class="code" style="margin:6px 0 2px">not 5 &gt; 3 or 2 &gt; 1 and 4 &gt; 9
+= not True or True and False      comparisons first
+= False or (True and False)       not first, then and
+= False or False                  or last
+= False</pre><b class="g">Output: False</b></div>
+<div class="box p"><b>"a" in "cat" and not 5 == 6</b><pre class="code" style="margin:6px 0 2px">"a" in "cat" and not 5 == 6
+= True and not False              comparison / membership first
+= True and True                   not before and
+= True</pre><b class="g">Output: True</b></div>
+<p><span class="lbl l1">Mistakes</span> Dropping brackets in <code>(a + b) / 2</code> (the average) · forgetting that <code>-x ** 2</code> is <code>-(x ** 2)</code> · mixing <code>&amp;</code> / <code>|</code> with comparisons without brackets · forgetting that <code>not</code> goes before <code>and</code>, which goes before <code>or</code>.</p>
+<span class="pg">16</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="b">13. Strings</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> A <b>string</b> (<code>str</code>) is text: a <span class="hl">sequence of characters</span> (letters, digits, symbols, spaces) written inside quotes. <span class="lbl l2">Why</span> Names, messages, addresses and phone numbers are all strings.</div>
+<h3 class="r">13.1 Creating Strings and Using Quotes</h3>
+<p><span class="lbl l4">Syntax</span> <code>name = "text"</code> or <code>name = 'text'</code>. Single and double quotes work the same; the opening and closing quote must <b>match</b>.</p>
+<div class="code">s1 = 'Hello'
+s2 = "World"
+empty = ""
+print(s1, s2)
+print("It's a nice day")
+print('He said "Hi"')
+print("She said \"Hi\"")
+print(len(s1), len(empty))</div><div class="code out">Hello World
+It's a nice day
+He said "Hi"
+She said "Hi"
+5 0</div><p><span class="lbl l3">Steps</span> To put one kind of quote <i>inside</i> a string, wrap the string in the <b>other</b> kind, or escape the quote with a backslash (<code>\"</code>, see page 20). <code>len(text)</code> counts the characters (spaces count too).</p>
+<h3 class="g">13.2 Concatenation (+)</h3>
+<div class="code">print("Py" + "thon")
+first = "Amit"
+last = "Kumar"
+print(first + " " + last)
+print("Hello" + "World")</div><div class="code out">Python
+Amit Kumar
+HelloWorld</div><p><b>Concatenation</b> joins strings end to end. <span class="hl">No space is added automatically</span>; add <code>" "</code> yourself.</p>
+<h3 class="o">13.3 Repetition (*)</h3>
+<div class="code">print("Ha" * 3)
+print("-" * 10)
+print("5" * 3)</div><div class="code out">HaHaHa
+----------
+555</div><p><code>string * n</code> repeats the string <code>n</code> times. <code>n</code> must be a whole number. <span class="lbl l4">Real use</span> dividers and borders like <code>"=" * 30</code>.</p>
+<h3 class="b">13.4 Mixing Strings and Numbers</h3>
+<p>Python will not join text and a number with <code>+</code>. Three correct ways:</p>
+<div class="code">age = 20
+print("Age: " + str(age))
+print("Age:", age)
+print(f"Age: {age}")</div><div class="code out">Age: 20
+Age: 20
+Age: 20</div><ul class="pt"><li><code>str(age)</code> turns the number into text first, then <code>+</code> joins.</li><li>A comma in <code>print()</code> needs no conversion and adds a space.</li><li>An f-string (page 21) is the cleanest.</li></ul>
+<h3 class="pu">13.5 Common String Mistakes</h3>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>Error</th><th>Fix</th></tr>
+<tr><td><code>'It's fine'</code> (the apostrophe ends the string)</td><td>SyntaxError: unterminated string literal</td><td class="ok"><code>"It's fine"</code> or <code>'It\'s fine'</code></td></tr>
+<tr><td><code>"Hello</code> (no closing quote)</td><td>SyntaxError: unterminated string literal</td><td class="ok">close the quote</td></tr>
+<tr><td><code>"Age: " + 20</code></td><td>TypeError: can only concatenate str (not "int") to str</td><td class="ok"><code>"Age: " + str(20)</code></td></tr>
+<tr><td><code>"Hi" * "3"</code></td><td>TypeError: can't multiply sequence by non-int of type 'str'</td><td class="ok"><code>"Hi" * 3</code></td></tr>
+<tr><td><code>"Hi" * 2.5</code></td><td>TypeError: can't multiply sequence by non-int of type 'float'</td><td class="ok">use a whole number</td></tr>
+<tr><td>Curly quotes <code>“Hi”</code> pasted from a document</td><td>SyntaxError: invalid character '“' (U+201C)</td><td class="ok">type plain " or ' quotes</td></tr>
+<tr><td>Mismatched quotes <code>"Hi'</code></td><td>SyntaxError: unterminated string literal</td><td class="ok">use the same quote at both ends</td></tr>
+</table></div>
+<span class="pg">17</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">13. Strings (continued)</h2></div>
+<h3 class="b" style="margin-top:0">13.6 Triple-Quoted and Multiline Strings</h3>
+<div class="box bl"><span class="lbl l1">Definition</span> Text inside <code>'''...'''</code> or <code>"""..."""</code> can run over <span class="hl">many lines</span> and can hold both kinds of quotes. <span class="lbl l2">Why</span> Addresses, messages, long text.</div>
+<div class="code">address = """Amit Kumar
+12 Park Road
+Jhansi"""
+print(address)
+print('''He said "Hi" and it's fine''')</div><div class="code out">Amit Kumar
+12 Park Road
+Jhansi
+He said "Hi" and it's fine</div><div class="sc"><table class="tb"><tr><th>Point</th><th>Normal "..."</th><th>Triple """..."""</th></tr>
+<tr><td>Spans lines</td><td>No (use <code>\n</code>)</td><td>Yes, each Enter becomes a new line</td></tr>
+<tr><td>Quotes inside</td><td>Mix or escape</td><td>Both types allowed</td></tr>
+<tr><td>Spaces and blank lines</td><td>n/a</td><td><b>kept exactly</b> as typed</td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> Pressing Enter inside a normal <code>"..."</code> → SyntaxError: unterminated string literal · forgetting the closing triple quote · extra spaces before the text are <i>kept</i> in the output. A triple-quoted text that is not stored or printed is still a string, <b>not</b> a comment.</p>
+<h3 class="g">13.7 Indexing: Getting One Character</h3>
+<p>Every character has a position number called an <b>index</b>. Counting starts at <b>0</b>, not 1. Negative numbers count from the end (-1 is the last character).</p>
+<div class="sc"><div class="cells"><div class="l">P</div><div class="l">y</div><div class="l">t</div><div class="l">h</div><div class="l">o</div><div class="l">n</div></div><div class="cells"><div class="n">0</div><div class="n">1</div><div class="n">2</div><div class="n">3</div><div class="n">4</div><div class="n">5</div></div><div class="cells"><div class="m">-6</div><div class="m">-5</div><div class="m">-4</div><div class="m">-3</div><div class="m">-2</div><div class="m">-1</div></div></div>
+<div class="code">word = "Python"
+print(word[0], word[5], word[-1], word[-6])
+print(len(word))</div><div class="code out">P n n P
+6</div><h3 class="o">13.8 Slicing: Getting a Piece</h3>
+<p><span class="lbl l4">Syntax</span> <code>text[start:stop]</code> gives characters from <b>start</b> up to, but <span class="hl">not including</span>, <b>stop</b>. Leave a side empty to go to the beginning or end.</p>
+<div class="code">word = "Python"
+print(word[0:3])
+print(word[2:])
+print(word[:2])
+print(word[-3:])</div><div class="code out">Pyt
+thon
+Py
+hon</div><p><span class="lbl l3">Steps</span> <code>word[0:3]</code> takes indexes 0, 1, 2 → "Pyt". <code>word[2:]</code> starts at index 2 and goes to the end. <code>word[-3:]</code> takes the last 3 characters.</p>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>Error</th><th>Fix</th></tr>
+<tr><td><code>word[6]</code> (only 0 to 5 exist)</td><td>IndexError: string index out of range</td><td class="ok">last index is <code>len(word) - 1</code>, or use <code>-1</code></td></tr>
+<tr><td><code>word[0] = "J"</code></td><td>TypeError: 'str' object does not support item assignment</td><td class="ok">strings cannot change; build a new one: <code>"J" + word[1:]</code> → Jython</td></tr>
+<tr><td>Expecting <code>word[1]</code> to be "P"</td><td>no error, wrong answer</td><td class="ok">the first character is index 0</td></tr>
+</table></div>
+<span class="pg">18</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="o">14. The print() Function</h2></div>
+<div class="box bl"><span class="lbl l1">Definition</span> <code>print()</code> is a built-in function that <span class="hl">displays output</span> on the screen. <span class="lbl l4">Syntax</span> <code>print(value1, value2, ..., sep=" ", end="\n")</code></div>
+<p><span class="lbl l2">Why needed</span> It is how your program talks to you: results, messages, and a way to check what your variables hold.</p>
+<div class="code">name = "Amit"
+print("Hello")
+print(100)
+print(name)
+print("Name:", name, 20)
+print(3 + 4)
+print("3 + 4")
+print()
+print("after blank line")</div><div class="code out">Hello
+100
+Amit
+Name: Amit 20
+7
+3 + 4
+
+after blank line</div><p><span class="lbl l3">Steps</span> Text needs quotes; numbers and variables do not. <code>print(3 + 4)</code> calculates first and shows 7; <code>print("3 + 4")</code> shows the text. Commas put a <span class="hl">space</span> between values and numbers convert automatically. <code>print()</code> alone prints an empty line.</p>
+<h3 class="r">14.1 sep: what goes between values</h3>
+<div class="code">print("A", "B", "C", sep="-")
+print(15, 8, 2025, sep="/")
+print("a", "b", sep="")
+print("x", "y", "z", sep="\n")</div><div class="code out">A-B-C
+15/8/2025
+ab
+x
+y
+z</div><h3 class="g">14.2 end: what goes after the output</h3>
+<p>The default is <code>end="\n"</code> (move to a new line). Change it to stay on the <b>same line</b>.</p>
+<div class="code">print("Hello", end=" ")
+print("World")
+print("Loading", end="...")
+print("Done")
+print("A", "B", "C", sep="-", end="!")
+print()</div><div class="code out">Hello World
+Loading...Done
+A-B-C!</div><div class="grid"><div class="box bl"><b class="b">sep</b><br>goes <span class="hb">BETWEEN</span> the values<br>default: one space <code>" "</code></div><div class="box p"><b class="r">end</b><br>goes <span class="hp">AFTER</span> the last value<br>default: new line <code>"\n"</code></div></div>
+<h3 class="o">14.3 Tab-Separated Output and Simple Tables</h3>
+<div class="code">print("Item", "Price", sep="\t")
+print("Pen", 10, sep="\t")
+print("Book", 50, sep="\t")</div><div class="code out">Item	Price
+Pen	10
+Book	50</div><p><code>\t</code> jumps to the next tab stop, so short tables line up. But if one word is longer than a tab stop (about 8 characters) the columns slip. For neat tables use f-string widths (pages 22 and 23).</p>
+<h3 class="pu">14.4 Common Output Mistakes</h3>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>Result</th><th>Fix</th></tr>
+<tr><td><code>print "Hi"</code></td><td>SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?</td><td class="ok"><code>print("Hi")</code></td></tr>
+<tr><td><code>print("Total:" 5)</code></td><td>SyntaxError: invalid syntax. Perhaps you forgot a comma?</td><td class="ok"><code>print("Total:", 5)</code></td></tr>
+<tr><td><code>print("Hi", sep=1)</code> (with 2+ values)</td><td>TypeError: sep must be None or a string, not int</td><td class="ok"><code>sep=" "</code></td></tr>
+<tr><td><code>print(Hello)</code></td><td>NameError: name 'Hello' is not defined</td><td class="ok"><code>print("Hello")</code></td></tr>
+<tr><td>Two <code>print</code> calls, expecting one line</td><td>each print ends with a new line</td><td class="ok">add <code>end=" "</code></td></tr>
+<tr><td><code>print("a" + 1)</code></td><td>TypeError: can only concatenate str (not "int") to str</td><td class="ok"><code>print("a", 1)</code></td></tr>
+</table></div>
+<span class="pg">19</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">15. Escape Sequences</h2></div>
+<div class="box pr"><span class="lbl l1">Definition</span> An <b>escape sequence</b> is a backslash <code>\</code> followed by a character; together they have a <span class="hl">special meaning</span> inside a string. <span class="lbl l2">Why</span> To write things you cannot type directly: a new line, a tab, a backslash, a quote inside a quote.</div>
+<h3 class="r">15.1 Commonly Used Escape Sequences</h3>
+<div class="sc"><table class="tb"><tr><th>Sequence</th><th>Name</th><th>What it does</th><th>Example</th></tr>
+<tr><td><b>\n</b></td><td>newline</td><td>moves to the next line</td><td><code>"Hello\nWorld"</code></td></tr>
+<tr><td><b>\t</b></td><td>tab</td><td>jumps to the next tab stop (a wide gap)</td><td><code>"A\tB"</code></td></tr>
+<tr><td><b>\\</b></td><td>backslash</td><td>prints <b>one</b> backslash</td><td><code>"C:\\Users"</code></td></tr>
+<tr><td><b>\'</b></td><td>single quote</td><td>a single quote inside '...'</td><td><code>'It\'s fine'</code></td></tr>
+<tr><td><b>\"</b></td><td>double quote</td><td>a double quote inside "..."</td><td><code>"Say \"Hi\""</code></td></tr>
+</table></div>
+<div class="code">print("Hello\nWorld")
+print("A\tB\tC")
+print("C:\\Users\\Rahul\\file.txt")
+print('It\'s fine')
+print("She said \"Hi\"")
+print("Item\tPrice\nPen\t10\nBook\t50")</div><div class="code out">Hello
+World
+A	B	C
+C:\Users\Rahul\file.txt
+It's fine
+She said "Hi"
+Item	Price
+Pen	10
+Book	50</div><p><span class="lbl l3">Steps</span> <code>\n</code> starts a new line, so "Hello" and "World" appear on two lines. In the path, each <code>\\</code> is <b>one</b> backslash in the output, because a single <code>\</code> would start an escape. The last line shows <code>\t</code> and <code>\n</code> building a small table.</p>
+<div class="code">print(len("A\tB"))
+print(len("A\\B"))</div><div class="code out">3
+3</div><p>An escape sequence is <b>one character</b>: <code>"A\tB"</code> has 3 characters (A, tab, B), even though you typed 4 symbols.</p>
+<h3 class="o">15.2 Windows File Path Mistakes</h3>
+<div class="box p"><b class="r">Why paths break</b><br>Windows paths use backslashes, and a backslash starts an escape.<br><code>print("C:\new\table")</code> → <code>\n</code> becomes a new line and <code>\t</code> a tab, so it prints <span class="no">C:</span> on one line and <span class="no">ew&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;able</span> on the next.<br><code>"C:\Users"</code> → SyntaxError: (unicode error) ... truncated \UXXXXXXXX escape, because <code>\U</code> is a special escape.</div>
+<div class="code">print("C:\new\table")
+print("C:\\new\\table")
+print(r"C:\new\table")
+print("C:/new/table")</div><div class="code out">C:
+ew	able
+C:\new\table
+C:\new\table
+C:/new/table</div><div class="sc"><table class="tb"><tr><th>Fix</th><th>How</th><th>Example</th></tr>
+<tr><td class="ok">Double the backslashes</td><td>write <code>\\</code> for each <code>\</code></td><td><code>"C:\\new\\table"</code></td></tr>
+<tr><td class="ok">Raw string</td><td>put <code>r</code> before the quote; backslashes are kept as typed</td><td><code>r"C:\new\table"</code></td></tr>
+<tr><td class="ok">Forward slashes</td><td>Python on Windows accepts <code>/</code> in paths</td><td><code>"C:/new/table"</code></td></tr>
+</table></div>
+<p><span class="lbl l1">Mistakes</span> A raw string cannot end with a single backslash (<code>r"C:\folder\"</code> is an error) · unknown escapes like <code>\d</code> are kept as typed but give a warning, so avoid them · <code>/n</code> is not a newline; it is <b>back</b>slash <code>\n</code>.</p>
+<span class="pg">20</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">16. F-Strings</h2></div>
+<div class="box pr"><span class="lbl l1">Definition</span> An <b>f-string</b> is a string with the letter <code>f</code> before the opening quote. Anything inside <code>{ }</code> is calculated and <span class="hl">inserted</span> into the text.</div>
+<p><span class="lbl l2">Why needed</span> It is cleaner than <code>+</code> and <code>str()</code>: no manual spaces, no conversion of numbers, and it can also format numbers neatly (next page).</p>
+<p><span class="lbl l4">Syntax</span> <code>f"text {variable} text {expression}"</code></p>
+<h3 class="r">16.1 Inserting Variables and Calculations</h3>
+<div class="code">name = "Amit"
+age = 20
+print("Name: " + name + ", Age: " + str(age))
+print(f"Name: {name}, Age: {age}")
+a = 10
+b = 5
+print(f"{a} + {b} = {a + b}")
+print(f"Next year: {age + 1}")
+print(f"Name has {len(name)} letters")
+print(f"{{braces}}")</div><div class="code out">Name: Amit, Age: 20
+Name: Amit, Age: 20
+10 + 5 = 15
+Next year: 21
+Name has 4 letters
+{braces}</div><p><span class="lbl l3">Steps</span> Python replaces each <code>{...}</code> with its value. Inside the braces you can put a variable, a calculation or a function call. To print real curly brackets, double them: <code>{{</code> and <code>}}</code>.</p>
+<h3 class="g">16.2 Debug-Style f-Strings: {variable=}</h3>
+<div class="code">x = 10
+print(f"{x=}")
+print(f"{x + 5=}")
+price = 99.5
+print(f"{price=}")</div><div class="code out">x=10
+x + 5=15
+price=99.5</div><p>Writing <code>=</code> just before the closing brace prints the <span class="hl">expression text, an equals sign, and its value</span>. Perfect for checking your work while debugging. (Needs Python 3.8 or newer.)</p>
+<h3 class="o">16.3 Normal String vs f-String</h3>
+<div class="sc"><table class="tb"><tr><th>Point</th><th>Normal string</th><th>f-string</th></tr>
+<tr><td>Prefix</td><td>none</td><td>f</td></tr>
+<tr><td><code>"Hi {name}"</code></td><td>prints {name} literally</td><td>inserts the value</td></tr>
+<tr><td>Calculations in <code>{ }</code></td><td>No</td><td>Yes</td></tr>
+<tr><td>Numbers</td><td>need <code>str()</code> with <code>+</code></td><td>converted automatically</td></tr>
+<tr><td>Number formatting (<code>:.2f</code>)</td><td>No</td><td>Yes</td></tr>
+</table></div>
+<div class="code">name = "Amit"
+print("Hello {name}")
+print(f"Hello {name}")</div><div class="code out">Hello {name}
+Hello Amit</div><h3 class="pu">16.4 Common f-String Mistakes</h3>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>Result</th><th>Fix</th></tr>
+<tr><td>Forgetting the <code>f</code></td><td><code>{name}</code> shows literally</td><td class="ok">add <code>f</code> before the quote</td></tr>
+<tr><td>A name that does not exist inside <code>{ }</code></td><td>NameError</td><td class="ok">define the variable first</td></tr>
+<tr><td>Unclosed brace <code>f"{x"</code></td><td>SyntaxError: f-string: expecting '}'</td><td class="ok">close the brace</td></tr>
+<tr><td>Same quote inside: <code>f"{d["a"]}"</code></td><td>SyntaxError in older Python (before 3.12)</td><td class="ok">use the other quote type inside the braces</td></tr>
+<tr><td>Number format on text: <code>f"{s:.2f}"</code> with s = "5"</td><td>ValueError: Unknown format code 'f' for object of type 'str'</td><td class="ok">convert first: <code>float(s)</code></td></tr>
+</table></div>
+<span class="pg">21</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">16. F-Strings: Formatting Numbers &amp; Text</h2></div>
+<h3 class="r" style="margin-top:0">16.5 The Format Structure</h3>
+<p><span class="lbl l4">Syntax</span> <code>{value : alignment width , .decimals type}</code> &nbsp; — the part after the colon is the <b>format specification</b>. Every piece is optional, but they must come <span class="hl">in this order</span>.</p>
+<div class="flow"><b class="y">&lt; &gt; ^<br>align</b><u>➜</u><b class="bl">10<br>width</b><u>➜</u><b class="p">,<br>thousands</b><u>➜</u><b class="pr">.2<br>decimals</b><u>➜</u><b class="gr">f<br>float type</b></div>
+<div class="sc"><table class="tb"><tr><th>Spec</th><th>Meaning</th><th>Example → Output</th></tr>
+<tr><td><code>:&lt;10</code></td><td>left-align in width 10</td><td><code>f"[{w:&lt;10}]"</code> → [Hi········]</td></tr>
+<tr><td><code>:&gt;10</code></td><td>right-align in width 10</td><td><code>f"[{w:&gt;10}]"</code> → [········Hi]</td></tr>
+<tr><td><code>:^10</code></td><td>centre in width 10</td><td><code>f"[{w:^10}]"</code> → [····Hi····]</td></tr>
+<tr><td><code>:10</code></td><td>width only (text left, numbers right)</td><td>text → left, numbers → right</td></tr>
+<tr><td><code>:.2f</code></td><td>2 digits after the decimal point</td><td><code>{3.14159:.2f}</code> → 3.14, <code>{5:.2f}</code> → 5.00</td></tr>
+<tr><td><code>:,</code></td><td>thousands separator</td><td><code>{1234567:,}</code> → 1,234,567</td></tr>
+<tr><td><code>:,.2f</code></td><td>both together</td><td><code>{1234567.891:,.2f}</code> → 1,234,567.89</td></tr>
+<tr><td><code>:06</code></td><td>pad numbers with zeros</td><td><code>{42:06}</code> → 000042</td></tr>
+<tr><td><code>:.1%</code></td><td>percentage</td><td><code>{0.256:.1%}</code> → 25.6%</td></tr>
+</table></div>
+<p>(In the table, <b>·</b> stands for a space.)</p>
+<div class="code">w = "Hi"
+n = 42
+print(f"[{w:&lt;10}]")
+print(f"[{w:&gt;10}]")
+print(f"[{w:^10}]")
+print(f"[{n:&gt;6}]")
+print(f"[{n:&lt;6}]")
+print(f"[{n:06}]")</div><div class="code out">[Hi        ]
+[        Hi]
+[    Hi    ]
+[    42]
+[42    ]
+[000042]</div><h3 class="g">16.6 Decimal Places, Rounding and Thousands</h3>
+<div class="code">pi = 3.14159
+print(f"{pi:.2f}", f"{pi:.1f}", f"{pi:.0f}")
+print(f"{5:.2f}")
+print(f"{pi:.2}")
+print(f"{1234567:,}")
+print(f"{1234567.891:,.2f}")
+print(f"{0.256:.1%}")</div><div class="code out">3.14 3.1 3
+5.00
+3.1
+1,234,567
+1,234,567.89
+25.6%</div><p><span class="lbl l3">Steps</span> <code>.2f</code> always shows <b>exactly 2</b> decimals (and rounds): 5 becomes 5.00. <code>.2</code> <i>without</i> the <code>f</code> keeps 2 <b>significant</b> digits, so 3.14159 becomes 3.1; always include the <code>f</code>. Python's comma groups in threes (1,234,567), not in the Indian style (12,34,567). Decimals are stored approximately, so <code>f"{2.675:.2f}"</code> shows 2.67, not 2.68.</p>
+<h3 class="o">16.7 Combining Alignment, Width and Decimals</h3>
+<div class="code">item = "Pen"
+price = 12.5
+print(f"{item:&lt;8}Rs.{price:&gt;8.2f}")
+print(f"{'Item':&lt;10}{'Qty':&gt;5}{'Price':&gt;12}")
+print(f"{'Pen':&lt;10}{3:&gt;5}{12.5:&gt;12,.2f}")
+print(f"{'Laptop':&lt;10}{1:&gt;5}{54999:&gt;12,.2f}")</div><div class="code out">Pen     Rs.   12.50
+Item        Qty       Price
+Pen           3       12.50
+Laptop        1   54,999.00</div><p><span class="lbl l3">Steps</span> <code>{price:&gt;8.2f}</code> reads: right-align (<code>&gt;</code>), field 8 wide (<code>8</code>), 2 decimals (<code>.2</code>), float (<code>f</code>). <code>{item:&lt;8}</code> pads "Pen" to 8 characters. Inside an f-string that uses double quotes, write inner text in <b>single</b> quotes: <code>{'Item':&lt;10}</code>. <span class="hg">Text left, numbers right</span> gives clean tables.</p>
+<p><span class="lbl l1">Mistakes</span> <code>{x:.2f,}</code> → ValueError: Invalid format specifier (the order is <code>,.2f</code>) · width too small: text is <b>not</b> cut, the field just grows · <code>{x:.2}</code> without <code>f</code> (significant digits) · <code>{x:&gt;8,.2f}</code>: the comma goes <i>after</i> the width.</p>
+<span class="pg">22</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="r">17. Number Formatting, Patterns &amp; Tables</h2></div>
+<div class="box gr"><span class="lbl l1">Definition</span> <b>Formatting</b> = controlling how text and numbers look: borders, alignment, spacing and decimals. <span class="lbl l2">Why</span> Output that is neat is easier to read, like a bill or report card.</div>
+<h3 class="r">17.1 Repeating Strings for Borders and Lines</h3>
+<p><span class="lbl l4">Syntax</span> <code>string * n</code> repeats the string <code>n</code> times.</p>
+<div class="code">print("*" * 10)
+print("*" + " " * 8 + "*")
+print("*" + " " * 8 + "*")
+print("*" * 10)</div><div class="code out">**********
+*        *
+*        *
+**********</div><p><span class="lbl l3">Steps (box)</span> Top and bottom: 10 stars. Middle: one star + 8 spaces + one star = width 10. Both sides of a box must have the same width.</p>
+<h3 class="b">17.2 Simple Text Patterns</h3>
+<div class="code">print("  *")
+print(" ***")
+print("*****")
+print("=" * 5 + " MENU " + "=" * 5)
+print("-" * 16)
+print("#" * 3, "#" * 2, "#", sep="\n")</div><div class="code out">  *
+ ***
+*****
+===== MENU =====
+----------------
+###
+##
+#</div><p>A triangle needs spaces on the left: <code>" " * 2 + "*"</code>. A title bar is repeated characters + text + repeated characters. <span class="lbl l4">Real use</span> banners, receipt dividers.</p>
+<h3 class="g">17.3 Readable Tables with Aligned Text and Numbers</h3>
+<div class="code">print("=" * 30)
+print(f"{'ITEM':&lt;12}{'QTY':&gt;4}{'PRICE':&gt;14}")
+print("-" * 30)
+print(f"{'Pen':&lt;12}{3:&gt;4}{37.5:&gt;14,.2f}")
+print(f"{'Notebook':&lt;12}{2:&gt;4}{1250:&gt;14,.2f}")
+print("-" * 30)
+total = 37.5 + 1250
+print(f"{'TOTAL':&lt;16}{total:&gt;14,.2f}")
+print("=" * 30)</div><div class="code out">==============================
+ITEM         QTY         PRICE
+------------------------------
+Pen            3         37.50
+Notebook       2      1,250.00
+------------------------------
+TOTAL                 1,287.50
+==============================</div><p><span class="lbl l3">Steps</span> Column widths 12 + 4 + 14 = 30, the same as the border length. The TOTAL row uses 16 + 14 = 30 so it also fits. Plan the widths first, then use <code>&lt;</code> for text and <code>&gt;</code> for numbers. Add <code>{'TITLE':=^30}</code> to centre a heading with = signs on both sides.</p>
+<div class="code">print(f"{'RECEIPT':=^30}")</div><div class="code out">===========RECEIPT============</div><h3 class="o">17.4 Why Tabs Are Not Enough for Tables</h3>
+<div class="code">print("Name\tMarks")
+print("Amit\t85")
+print("Priyanka\t92")
+print(f"{'Name':&lt;10}{'Marks':&gt;5}")
+print(f"{'Amit':&lt;10}{85:&gt;5}")
+print(f"{'Priyanka':&lt;10}{92:&gt;5}")</div><div class="code out">Name	Marks
+Amit	85
+Priyanka	92
+Name      Marks
+Amit         85
+Priyanka     92</div><p>The tab version slips when a word is long ("Priyanka" reaches the next tab stop); the width version always lines up.</p>
+<h3 class="r">17.5 Common Formatting Mistakes</h3>
+<div class="sc"><table class="tb"><tr><th>Mistake</th><th>What goes wrong</th><th>Fix</th></tr>
+<tr><td>Using spaces by hand to align</td><td>breaks when text length changes</td><td class="ok">use width: <code>{x:&lt;10}</code></td></tr>
+<tr><td>Using <code>\t</code> for tables with long words</td><td>columns misalign</td><td class="ok">use f-string widths</td></tr>
+<tr><td>Width smaller than the text</td><td>text is not cut; the column shifts</td><td class="ok">make width bigger than the longest value</td></tr>
+<tr><td>Border length ≠ table width</td><td>ugly, uneven lines</td><td class="ok">count the total width</td></tr>
+<tr><td>Numbers left-aligned</td><td>digits do not line up</td><td class="ok">right-align with <code>&gt;</code></td></tr>
+<tr><td><code>{x:.2}</code> (no f)</td><td>significant digits, not decimals</td><td class="ok">use <code>.2f</code></td></tr>
+<tr><td><code>"*" * 2.5</code></td><td>TypeError</td><td class="ok">whole number only</td></tr>
+</table></div>
+<span class="pg">23</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="g">18. Comments</h2></div>
+<div class="box gr"><span class="lbl l1">Definition</span> A <b>comment</b> is text starting with <code>#</code> that Python <span class="hl">ignores</span>. Everything from <code>#</code> to the end of the line is a comment.</div>
+<p><span class="lbl l2">Why needed</span> Comments explain your code to other people (and to you next week), and let you switch a line off temporarily without deleting it.</p>
+<div class="code"><i># Calculate area of a rectangle</i>
+length = 12
+width = 5
+area = length * width     <i># multiply the sides</i>
+<i># print("Hidden")</i>
+print("Area:", area)
+print("# not a comment")</div><div class="code out">Area: 60
+# not a comment</div><h3 class="r">18.1 Comment vs Executable Code</h3>
+<div class="sc"><table class="tb"><tr><th></th><th>Code</th><th>Comment</th></tr>
+<tr><td>Starts with</td><td>any statement</td><td><code>#</code></td></tr>
+<tr><td>Python...</td><td><b>runs</b> it</td><td><b>ignores</b> it completely</td></tr>
+<tr><td>Written for</td><td>the computer</td><td>humans</td></tr>
+<tr><td>Can be on the same line as code?</td><td>—</td><td>Yes: <code>x = 5  # comment</code></td></tr>
+</table></div>
+<p><b># inside quotation marks:</b> a <code>#</code> inside a string is just a character. <code>print("# not a comment")</code> prints the <code>#</code>, because Python sees it as part of the text. The comment only starts when the <code>#</code> is <b>outside</b> quotes.</p>
+<h3 class="g">18.2 Good and Bad Comments</h3>
+<div class="sc"><table class="tb"><tr><th>Good comment (explains WHY)</th><th>Poor comment (repeats the code)</th></tr>
+<tr><td><code># convert minutes to hours</code></td><td><code>x = 5  # assign 5 to x</code></td></tr>
+<tr><td><code># tax is 18% as per rules</code></td><td><code># print</code></td></tr>
+<tr><td><code># skip empty names</code></td><td><code># this is a variable</code></td></tr>
+</table></div>
+<ul class="pt"><li>Say <b>why</b> or <b>what for</b>, not the obvious.</li><li>Keep comments short, correct and up to date; a wrong comment is worse than none.</li><li>To comment out many lines: put <code>#</code> on each line. In VS Code select them and press <b>Ctrl + /</b>.</li><li>Python has no special multi-line comment symbol; use <code>#</code> on every line.</li></ul>
+<p><span class="lbl l1">Mistakes</span> Forgetting <code>#</code> on a note line → SyntaxError or NameError · writing <code>// note</code> or <code>/* note */</code> (those are other languages) · treating a triple-quoted string as a comment: it is a string value.</p>
+<div class="code"><i># Day 1 test</i>
+x = 10   <i># starting value</i>
+<i># x = 99    this line is switched off</i>
+print(x)</div><div class="code out">10</div><span class="pg">24</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">19. Errors &amp; Debugging: Syntax and Names</h2></div>
+<div class="box p"><span class="lbl l1">Definition</span> An <b>error</b> means Python could not understand or complete an instruction. Python stops and prints a message that tells you <span class="hl">what</span> went wrong and <span class="hl">where</span>. <b>Reading the message is the fastest way to fix the bug.</b></div>
+<h3 class="r">19.1 Syntax Errors vs Runtime Errors</h3>
+<div class="sc"><table class="tb"><tr><th></th><th>Syntax error</th><th>Runtime error (exception)</th><th>Logical error</th></tr>
+<tr><td><b>What</b></td><td>the code breaks the grammar rules</td><td>the code is valid, but one operation cannot be done</td><td>code runs fine but gives a wrong answer</td></tr>
+<tr><td><b>When found</b></td><td><b>before</b> the program starts, while Python reads the file</td><td><b>while running</b>, when execution <b>reaches</b> that line</td><td>never; you must notice it</td></tr>
+<tr><td><b>Lines before it</b></td><td>nothing runs, nothing prints</td><td>already ran and printed</td><td>all run</td></tr>
+<tr><td><b>Examples</b></td><td>SyntaxError, IndentationError</td><td>NameError, TypeError, ValueError, ZeroDivisionError</td><td><code>60 + 90 + 30 / 3</code> for an average</td></tr>
+</table></div>
+<p><span class="hb">A runtime error happens only when execution reaches the problem.</span> If the bad line is never reached, Python does not complain about it. Compare:</p>
+<div class="grid"><div class="box bl"><b class="b">Syntax error</b><div class="code">print("A")
+print("B"</div><div class="code out">SyntaxError: '(' was never closed</div><span class="no">Nothing prints, not even A.</span></div><div class="box p"><b class="r">Runtime error</b><div class="code">print("A")
+print(10 / 0)</div><div class="code out">A
+ZeroDivisionError: division by zero</div><span class="ok">A prints first; the crash comes at line 2.</span></div></div>
+<h3 class="g">19.2 Reading an Error Message</h3>
+<pre class="code" style="margin:6px 0">Traceback (most recent call last):
+  File "hello.py", line 3, in &lt;module&gt;
+    print(Total)
+NameError: name 'Total' is not defined</pre><ul class="pt"><li><b>File and line number:</b> where Python noticed the problem (look there, and sometimes the line above).</li><li><b>The code line:</b> the exact statement that failed.</li><li><b>Last line:</b> the <b>error type</b> (NameError) and a <b>message</b> saying why. Start here. In these notes we show only this last line.</li></ul>
+<p>Message wording can differ slightly between Python versions; the notes show Python 3.12.</p>
+<h3 class="b">19.3 SyntaxError</h3>
+<div class="box bl"><span class="lbl l1">What it means</span> The code breaks Python's grammar: a missing bracket, quote or comma, a keyword in the wrong place, or <code>=</code> used where a comparison belongs. Found <b>before</b> anything runs.</div>
+<p><b>Wrong code and message:</b></p>
+<div class="code">print("Hello"</div><div class="code out">SyntaxError: '(' was never closed</div><p><b>Corrected code and output:</b></p>
+<div class="code">print("Hello")</div><div class="code out">Hello</div><div class="sc"><table class="tb"><tr><th>Wrong</th><th>Message</th><th>Fix</th></tr>
+<tr><td><code>print('a)</code></td><td>SyntaxError: unterminated string literal (detected at line 1)</td><td class="ok">close the quote</td></tr>
+<tr><td><code>print "Hi"</code></td><td>SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?</td><td class="ok"><code>print("Hi")</code></td></tr>
+<tr><td><code>print("a" "b" 5)</code> style missing comma</td><td>SyntaxError: invalid syntax. Perhaps you forgot a comma?</td><td class="ok">add the comma</td></tr>
+<tr><td><code>1name = 5</code></td><td>SyntaxError: invalid decimal literal</td><td class="ok"><code>name1 = 5</code></td></tr>
+</table></div>
+<h3 class="o">19.4 IndentationError</h3>
+<div class="box y"><span class="lbl l1">What it means</span> A kind of syntax error about <b>spaces at the start of a line</b>: extra spaces where none belong, or missing spaces where Python needs a block.</div>
+<p><b>Wrong code and message:</b></p>
+<div class="code">name = "Riya"
+    print(name)</div><div class="code out">IndentationError: unexpected indent</div><p><b>Corrected code and output:</b></p>
+<div class="code">name = "Riya"
+print(name)</div><div class="code out">Riya</div><p><b>Another case:</b> a line after <code>if ...:</code> must be indented.</p>
+<div class="code">age = 20
+if age &gt;= 18:
+print("Adult")</div><div class="code out">IndentationError: expected an indented block after 'if' statement on line 2</div><div class="code">age = 20
+if age &gt;= 18:
+    print("Adult")</div><div class="code out">Adult</div><h3 class="r">19.5 NameError</h3>
+<div class="box p"><span class="lbl l1">What it means</span> Python meets a <b>name</b> (variable or function) that does not exist. Causes: the variable was never created, a typo, wrong capital letters (<code>Print</code>), or text written without quotes. It is a <b>runtime</b> error: earlier lines have already run.</div>
+<p><b>Wrong code and message:</b></p>
+<div class="code">print("Start")
+price = 50
+print(Price)</div><div class="code out">Start
+NameError: name 'Price' is not defined</div><p><span class="lbl l3">Steps</span> <code>price</code> and <code>Price</code> are different names. Line 1 ran, so "Start" appears; the error comes when line 3 is reached.</p>
+<p><b>Corrected code and output:</b></p>
+<div class="code">print("Start")
+price = 50
+print(price)</div><div class="code out">Start
+50</div><span class="pg">25</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="b">19. Errors &amp; Debugging: Runtime Errors</h2></div>
+<h3 class="b" style="margin-top:0">19.6 TypeError</h3>
+<div class="box bl"><span class="lbl l1">What it means</span> An operation was used on a value of the <b>wrong type</b>, for example adding text and a number. Runtime error.</div>
+<p><b>Wrong code and message:</b></p>
+<div class="code">age = 20
+print("Age: " + age)</div><div class="code out">TypeError: can only concatenate str (not "int") to str</div><p><b>Corrected code and output</b> (convert, or use a comma or f-string):</p>
+<div class="code">age = 20
+print("Age: " + str(age))
+print("Age:", age)
+print(f"Age: {age}")</div><div class="code out">Age: 20
+Age: 20
+Age: 20</div><h3 class="g">19.7 ValueError</h3>
+<div class="box gr"><span class="lbl l1">What it means</span> The <b>type is right</b>, but the <b>value is not acceptable</b>: for example <code>int("abc")</code>, where text is given but it is not a number. Runtime error.</div>
+<p><b>Wrong code and message:</b></p>
+<div class="code">num = int("abc")
+print(num)</div><div class="code out">ValueError: invalid literal for int() with base 10: 'abc'</div><p><b>Corrected code and output:</b></p>
+<div class="code">num = int("42")
+print(num + 1)
+print(int(float("3.5")))</div><div class="code out">43
+3</div><p>Other ValueErrors: <code>int("3.5")</code> (use <code>int(float("3.5"))</code>), <code>int("")</code> (empty text), and <code>a, b = 1, 2, 3</code> (too many values to unpack). <span class="lbl l3">TypeError vs ValueError</span> <b>int("abc")</b> is a ValueError (right type, bad content) while <b>int([1])</b> style problems or <b>"5" + 5</b> are TypeErrors (wrong type).</p>
+<h3 class="r">19.8 ZeroDivisionError</h3>
+<div class="box p"><span class="lbl l1">What it means</span> You tried to divide by zero (with <code>/</code>, <code>//</code> or <code>%</code>). Maths does not allow it. Runtime error.</div>
+<p><b>Wrong code and message:</b></p>
+<div class="code">print("Start")
+print(10 / 0)
+print("End")</div><div class="code out">Start
+ZeroDivisionError: division by zero</div><p><span class="lbl l3">Steps</span> "Start" prints. The crash happens at line 2, so "End" never runs.</p>
+<p><b>Corrected code and output:</b></p>
+<div class="code">print("Start")
+print(10 / 2)
+print("End")</div><div class="code out">Start
+5.0
+End</div><div class="sc"><table class="tb"><tr><th>Code</th><th>Message</th></tr>
+<tr><td><code>10 / 0</code></td><td>ZeroDivisionError: division by zero</td></tr>
+<tr><td><code>10 // 0</code></td><td>ZeroDivisionError: integer division or modulo by zero</td></tr>
+<tr><td><code>10 % 0</code></td><td>ZeroDivisionError: integer modulo by zero</td></tr>
+<tr><td><code>10.0 / 0</code></td><td>ZeroDivisionError: float division by zero</td></tr>
+</table></div>
+<p>Later you will use <code>if</code> to check that the divisor is not 0 before dividing. <span class="lbl l4">Real use</span> an average of an empty list or a user typing 0.</p>
+<h3 class="pu">19.9 Error Cheat Sheet</h3>
+<div class="sc"><table class="tb"><tr><th>Error</th><th>When</th><th>Meaning in one line</th><th>Typical cause</th></tr>
+<tr><td>SyntaxError</td><td>before running</td><td>grammar broken</td><td>missing <code>)</code>, quote or comma</td></tr>
+<tr><td>IndentationError</td><td>before running</td><td>bad leading spaces</td><td>extra space, or no indent after <code>:</code></td></tr>
+<tr><td>NameError</td><td>running</td><td>unknown name</td><td>typo, capitals, no quotes, used before assigned</td></tr>
+<tr><td>TypeError</td><td>running</td><td>wrong type for the operation</td><td><code>"5" + 5</code>, <code>"Hi" * 2.5</code></td></tr>
+<tr><td>ValueError</td><td>running</td><td>right type, bad value</td><td><code>int("abc")</code></td></tr>
+<tr><td>ZeroDivisionError</td><td>running</td><td>divided by zero</td><td><code>/ 0</code>, <code>// 0</code>, <code>% 0</code></td></tr>
+</table></div>
+<h3 class="o">19.10 How to Debug: A Simple Routine</h3>
+<div class="flow"><b class="y">1 Read the<br>last line</b><u>➜</u><b class="bl">2 Go to the<br>line number</b><u>➜</u><b class="p">3 Check spelling,<br>quotes, brackets</b><u>➜</u><b class="pr">4 print() the<br>values and type()</b><u>➜</u><b class="gr">5 Fix, save,<br>run again</b></div>
+<ul class="pt"><li>Fix the <b>first</b> error shown; later ones are often side effects.</li><li>Check the line above too: a missing bracket is often reported on the next line.</li><li>Use <code>print(x, type(x))</code> or an f-string <code>{x=}</code> to see what a variable really holds.</li><li>Run small pieces. Type and test one new line at a time.</li></ul>
+<span class="pg">26</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="pu">Syntax &amp; Formula Sheet · Mind Map</h2></div>
+<div class="sc"><table class="tb"><tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Python</td><td>high-level, interpreted, general-purpose · Guido van Rossum · 1991 · use Python 3</td></tr>
+<tr><td>Execution</td><td>source <code>.py</code> → bytecode → PVM runs it → output · syntax errors before running, runtime errors while running</td></tr>
+<tr><td>Variable · types</td><td><code>x = 10</code> · int, float, str, bool · <code>type(x)</code> · dynamic typing</td></tr>
+<tr><td>Convert</td><td><code>int("25")</code>=25 · <code>int(3.9)</code>=3 · <code>float(5)</code>=5.0 · <code>str(25)</code>="25" · falsy: 0, 0.0, "", False</td></tr>
+<tr><td>Arithmetic</td><td><code>+ - * /</code>(float) <code>//</code>(floor) <code>%</code>(remainder) <code>**</code>(power) · <code>-7 // 2</code>=-4 · <code>-7 % 2</code>=1</td></tr>
+<tr><td>Compare · logical</td><td><code>== != &gt; &lt; &gt;= &lt;=</code> → bool · <code>and or not</code> · <code>=</code> stores, <code>==</code> compares</td></tr>
+<tr><td>Assignment</td><td><code>= += -= *= /= //= %= **=</code></td></tr>
+<tr><td>Membership · identity</td><td><code>in / not in</code> · <code>is / is not</code> (same object) vs <code>==</code> (same value)</td></tr>
+<tr><td>Bitwise</td><td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code> · 5&amp;3=1 · 6|3=7 · 5^3=6 · ~5=-6 · 5&lt;&lt;2=20 · 20&gt;&gt;2=5</td></tr>
+<tr><td>Binary</td><td>13 = 1101 · divide by 2, read remainders upward · add place values 8 4 2 1 · <code>bin()</code>, <code>int(s, 2)</code></td></tr>
+<tr><td>Precedence</td><td><code>( )</code> → <code>**</code> → <code>+x -x ~x</code> → <code>* / // %</code> → <code>+ -</code> → <code>&lt;&lt; &gt;&gt;</code> → <code>&amp;</code> → <code>^</code> → <code>|</code> → comparisons, <code>is</code>, <code>in</code> → <code>not</code> → <code>and</code> → <code>or</code></td></tr>
+<tr><td>Associativity</td><td>left → right for most · <code>**</code> and unary are right → left · <code>2 ** 3 ** 2</code> = 512</td></tr>
+<tr><td>Strings</td><td><code>+</code> joins · <code>*</code> repeats · <code>s[0]</code> <code>s[-1]</code> <code>s[1:4]</code> · triple quotes = multiline</td></tr>
+<tr><td>print</td><td><code>print(a, b, sep=" ", end="\n")</code></td></tr>
+<tr><td>Escapes</td><td><code>\n  \t  \\  \'  \"</code> · Windows path: <code>"C:\\Users"</code> or <code>r"C:\Users"</code></td></tr>
+<tr><td>f-string</td><td><code>f"{x}"  {x=}  {v:&lt;10}  {v:&gt;10}  {v:^10}  {v:.2f}  {v:,}  {v:,.2f}</code></td></tr>
+<tr><td>Comments</td><td><code>#</code> to end of line · ignored · a <code>#</code> inside quotes is text</td></tr>
+<tr><td>Errors</td><td>Syntax / Indentation (before run) · Name, Type, Value, ZeroDivision (while running)</td></tr>
+</table></div>
+<h3 class="r">Mind map</h3>
+<div class="grid"><div class="box y"><b class="o">1-3 Intro</b><br>history · features · bytecode · PVM · syntax · VS Code</div><div class="box bl"><b class="b">4-6 Data</b><br>variables · int float str bool · type() · conversion</div><div class="box p"><b class="r">7 Maths</b><br>7 arithmetic ops · // and % with negatives</div><div class="box gr"><b class="g">8-9 Decide</b><br>compare · logical · assign · in · is</div><div class="box pr"><b class="pu">10-12 Bits</b><br>binary · bitwise six · precedence</div><div class="box y"><b class="o">13-15 Text</b><br>strings · slicing · print · escapes</div><div class="box bl"><b class="b">16-18 Style</b><br>f-strings · tables · comments</div><div class="box p"><b class="r">19 Errors</b><br>syntax vs runtime · 6 error types</div></div>
+<div class="flow"><b class="y">store data</b><u>➜</u><b class="p">calculate</b><u>➜</u><b class="gr">decide (True/False)</b><u>➜</u><b class="bl">show output</b><u>➜</u><b class="pr">format neatly</b><u>➜</u><b class="gr">debug</b></div>
+<span class="pg">27</span></div></section>
+<section class="nb"><div class="rings"></div><div class="paper">
+<div class="title-tape"><h2 class="r">Last-Night Revision: 20 Points</h2></div>
+<p class="sub" style="text-align:left">Read once slowly, then once fast. Say each point from memory.</p>
+<ol class="pt">
+<li>Python = <span class="hl">high-level, interpreted, general-purpose</span>; created by Guido van Rossum (first released 1991); Python 3 is the current version.</li>
+<li>Source (.py) → bytecode → PVM → output. Python compiles to bytecode automatically. <span class="hb">Syntax errors stop the program before it starts; runtime errors stop it at that line.</span></li>
+<li>Syntax: <span class="hp">case-sensitive</span>, indentation matters (4 spaces), no <code>;</code> needed, <code>#</code> for comments.</li>
+<li>Variable = a name pointing to a value. <code>=</code> assigns; the right side is calculated first. Type belongs to the value (dynamic typing).</li>
+<li>Names: start with a letter or <code>_</code>; only letters, digits, <code>_</code>; not a keyword; <code>Age</code> ≠ <code>age</code>; use snake_case.</li>
+<li>Types: int, float, str, bool; <code>type()</code> shows them; <code>5</code>, <code>5.0</code> and <code>"5"</code> are three different things.</li>
+<li>Conversion: implicit (int + float → float) and explicit (<code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>). <code>int(3.9)</code> = 3; falsy: 0, 0.0, "", False.</li>
+<li><code>int + str</code> → TypeError (wrong type); <code>int("abc")</code> → ValueError (right type, bad value).</li>
+<li><code>/</code> always float · <code>//</code> floor · <code>%</code> remainder · <code>**</code> power · <code>^</code> is NOT power. <code>-7 // 2</code> = -4 and <code>-7 % 2</code> = 1.</li>
+<li>Dividend = divisor × quotient + remainder (17 = 5×3 + 2).</li>
+<li>Comparison gives True/False; <span class="hb"><code>=</code> stores, <code>==</code> compares</span>. <code>and / or / not</code> work on truth values; <code>&amp; | ~</code> work on bits.</li>
+<li><code>x += 5</code> means <code>x = x + 5</code>; <code>/=</code> gives a float. <code>in</code> / <code>not in</code> check presence (case-sensitive).</li>
+<li><code>is</code> = same object, <code>==</code> = same value; use <code>is</code> mainly with <code>None</code>.</li>
+<li>Binary: only 0 and 1. Decimal → binary: divide by 2, read remainders bottom to top (13 = 1101). Binary → decimal: add the place values.</li>
+<li>Bitwise: AND both 1 · OR any 1 · XOR different · NOT <code>~x = -(x+1)</code> · <code>x &lt;&lt; n = x × 2ⁿ</code> · <code>x &gt;&gt; n = x // 2ⁿ</code>.</li>
+<li>Precedence: ( ) → ** → unary → * / // % → + - → shifts → &amp; → ^ → | → comparisons → not → and → or. Same level: left → right, except <code>**</code> (right → left).</li>
+<li>Strings: <code>+</code> joins (no space added), <code>*</code> repeats, <code>s[0]</code> first, <code>s[-1]</code> last, <code>s[1:4]</code> stops before 4. Strings cannot be changed in place.</li>
+<li><code>print</code>: <code>sep</code> goes between, <code>end</code> goes after. Escapes <code>\n \t \\ \' \"</code>; Windows paths need double backslashes or a raw string.</li>
+<li>f-strings: <code>f"{x}"</code>, <code>{x=}</code>, <code>:&lt;10</code>, <code>:&gt;10</code>, <code>:.2f</code>, <code>:,</code>, <code>:,.2f</code>. Text left, numbers right. Triple quotes = multiline. <code>"*" * 10</code> draws lines.</li>
+<li>Errors: SyntaxError / IndentationError (before run) · NameError, TypeError, ValueError, ZeroDivisionError (while running). Read the last line first.</li>
+</ol>
+<div class="sticky" style="text-align:center"><b class="pu">🎯 Split, understand, practise. Type the code, read the error, fix it. 💪</b></div>
+<span class="pg">28</span></div></section>
+</div>
+<script>
+document.querySelectorAll('.rings').forEach(function(r){r.innerHTML='<i class="ring"></i>'.repeat(9)});
+var last='';document.querySelectorAll('.paper').forEach(function(p){var h=p.querySelector('h2');if(h)last=h.textContent;var d=document.createElement('div');d.className='hdr';d.innerHTML='<span>PYTHON · DAY 1</span><span></span>';d.lastChild.textContent=last.toUpperCase();p.insertBefore(d,p.firstChild)});
+var SK=['journal','chalk','night'];function setSkin(t){if(SK.indexOf(t)<0)t='journal';var h=document.documentElement;h.setAttribute('data-skin',t);h.setAttribute('data-dark',t==='journal'?'0':'1');document.querySelectorAll('.sw button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===t)});try{localStorage.setItem('pyskin',t)}catch(e){}}
+document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){setSkin(b.getAttribute('data-s'))}});
+var st='journal';try{st=localStorage.getItem('pyskin')||'journal'}catch(e){}setSkin(st);
+</script>
+</body>
+</html>
