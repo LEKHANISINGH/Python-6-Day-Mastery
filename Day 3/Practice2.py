@@ -50,10 +50,17 @@ y = 7
 # print(not y)
 
 #🤣MEMBERSHIP OPERATOR
-my_list = [1, 2, 3, 4, 5 ]
-# chcek if an item  is in the list:
-print(6 in my_list)
-# check if an item is not in the list:
-print(6 not in my_list)
+# my_list = [1, 2, 3, 4, 5 ]
+# # chcek if an item  is in the list:
+# print(6 in my_list)
+# # check if an item is not in the list:
+# print(6 not in my_list)
 
 #🤣IDENTITY OPERATOR - compare the memory locations of two objects.
+x = [ 1, 2,3]
+y = [ 1, 2,3]
+z = x
+print(x is z)
+print(x is not y)
+print(x is y)
+print(x==y)
