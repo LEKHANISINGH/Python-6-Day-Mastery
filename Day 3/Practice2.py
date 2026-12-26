@@ -57,10 +57,10 @@ y = 7
 # print(6 not in my_list)
 
 #🤣IDENTITY OPERATOR - compare the memory locations of two objects.
-x = [ 1, 2,3]
-y = [ 1, 2,3]
-z = x
-print(x is z)
-print(x is not y)
-print(x is y)
-print(x==y)
+# x = [ 1, 2,3]
+# y = [ 1, 2,3]
+# z = x
+# print(x is z)
+# print(x is not y)
+# print(x is y)
+# print(x==y)
